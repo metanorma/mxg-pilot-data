@@ -1,0 +1,103 @@
+# SMOL collection views, output layouts and outputs — the rendering
+# configuration (Metanorma::Document::Collection::RenderingConfiguration)
+# for the STEP Resource Library test collection (ISO 10303 Parts 41–43).
+#
+# Each part is one document, so the part nodes carry the payloads: the
+# `documents` view selects the parts (and any section or annex), the
+# `site-pages` view the publication, its parts and sections.
+#
+# Outputs:
+#   site_spa         — the SPA site bundle (left navigation collection >
+#                      parts, in-document contents on the right)
+#   site_static      — the same site as self-contained HTML pages, one per
+#                      route
+#   complete_edition — the single publication PDF of all three parts
+
+schema_version: "1"
+
+collection: smol
+edition: "12"
+
+variants:
+  edition: "12"
+  locale: en
+  language: en
+  script: Latn
+  stage: published
+
+views:
+  - name: documents
+    description: >-
+      One entry per part document (and any section or annex).
+    query:
+      predicates:
+        - field: kind
+          operator: in
+          values: [part, section, annex]
+
+  - name: site-pages
+    description: >-
+      Routable site entries: the publication, its parts and sections.
+    query:
+      predicates:
+        - field: kind
+          operator: in
+          values: [publication, part, section, annex]
+
+layouts:
+  - name: complete-edition-envelopes
+    strategy: grouped
+    group_by: root
+    path_template: "editions/{group_slug}/smol-complete-edition.pdf"
+
+  - name: site-routes
+    strategy: one-entry-per-route
+    path_template: "{ancestor_path}/{slug}.html"
+
+  - name: site-static-files
+    strategy: one-entry-per-file
+    path_template: "{ancestor_path}/{slug}.html"
+
+profiles:
+  - name: site-web
+    kind: site
+    version: "1"
+  - name: print-pdf
+    kind: pdf
+    version: "1"
+    options:
+      stylesheet: "gem:metanorma-iso/lib/isodoc/iso/iso.international-standard.xsl"
+
+outputs:
+  - name: site_spa
+    kind: site-spa
+    view: site-pages
+    layout: site-routes
+    profile: site-web
+    destination: _site
+    options:
+      runtime_contract: site-bundle/v1
+
+  - name: site_static
+    kind: site-static
+    view: site-pages
+    layout: site-static-files
+    profile: site-web
+    destination: _site-static
+
+  - name: complete_edition
+    kind: pdf
+    view: documents
+    layout: complete-edition-envelopes
+    profile: print-pdf
+    destination: editions
+
+site:
+  base_url: https://www.metanorma.org/iso-10303-smol
+  start_route: smol-en.html
+  routing_policy:
+    html_extension_style: default
+    trailing_slash: false
+    case_sensitive: false
+  metadata:
+    title: ISO 10303 SMOL in Metanorma

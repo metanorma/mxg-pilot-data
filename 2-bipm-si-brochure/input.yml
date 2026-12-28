@@ -1,0 +1,21 @@
+# The SI Brochure — input definition (input.yml): the data declaration.
+#
+# Start with one adoc file: the English brochure. Its header declares the
+# document's own metadata (:docnumber:, :edition:, :language:, :doctype:,
+# :committee-…, :mn-document-class: bipm, :mn-output-extensions:
+# xml,html,pdf,rxl). Nothing about the document is restated here.
+#
+# The graph is built from the file with ceradoc: the adoc parsed and its
+# include:: directives resolved (13 direct includes; 62 files with the
+# annex bodies' includes). One source-file node, file:metanorma+adoc —
+# its sections, blocks, needs and provides read out of the content.
+#
+# ceradoc.parse takes this source file -> the ceradoc document model
+# (ceradoc:document@1); metanorma.html compiles that model -> HTML.
+
+schema_version: "1"
+id: si-brochure-en
+source_root: ~/src/mn/bipm-si-brochure
+
+data_sources:
+  - {id: si-brochure-en, file: sources/si-brochure/3.01/si-brochure-en.adoc, kind: file:metanorma+adoc}

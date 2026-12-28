@@ -1,0 +1,21 @@
+# Case 5: ISO 10303-2 STEP Vocabulary — the input definition.
+#
+# The vocabulary document is a self-declared adoc (file:metanorma+adoc).
+# Its terms come from two Glossarist concept roots (general concepts in
+# sources-yaml, STEPmod entities in concepts-yaml); its section lists and
+# bibliography come from YAML data sources. The document renders them with
+# Liquid templates (sources/_concept.liquid, sources/_concepts.liquid via
+# the glossarist / yaml2text blocks).
+
+schema_version: "1"
+id: iso-10303-2
+source_root: ~/src/mn/iso-10303-2
+
+data_sources:
+  - {id: iso-10303-2-document, file: sources/iso-10303-2.adoc, kind: file:metanorma+adoc}
+  - {id: concepts-general, root: sources-yaml, kind: glossarist:managed-concept@3}
+  - {id: concepts-stepmod, root: concepts-yaml, kind: glossarist:managed-concept@3}
+  - {id: clause-3-groups, file: sources/clause_3_groups.yaml, kind: file:yaml}
+  - {id: resource-sections, file: sources/resource_sections.yaml, kind: file:yaml}
+  - {id: module-sections, file: sources/module_sections.yaml, kind: file:yaml}
+  - {id: bib, file: sources/bib.yaml, kind: file:yaml}

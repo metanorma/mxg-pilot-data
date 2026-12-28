@@ -1,0 +1,26 @@
+# SMOL — the STEP Resource Library test collection: ISO 10303 Parts 41–43
+# are nested descriptors expanded from reusable components; the schema sets
+# of parts 44–49 are produced by collection-level actions, not per-schema
+# steps. The collection's bibliographic record is a Relaton model data
+# source (relaton:bibdata@1), as is each part's; the rendering configuration
+# (smol-views.yaml) declares the collection's views, layouts, output
+# profiles and outputs (the SPA site and the complete-edition PDF).
+
+schema_version: "1"
+id: smol
+
+data_sources:
+  - {id: iso-10303-41, file: documents/iso-10303-41/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-42, file: documents/iso-10303-42/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-43, file: documents/iso-10303-43/input.yml, kind: metanorma:collection@1}
+
+  - {id: smol-bibdata, file: smol.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: smol-views, file: smol-views.yaml, kind: file:yaml}
+
+  - {id: iso-10303-44-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-44/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-45-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-45/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-46-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-46/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-47-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-47/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-49-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-49/schemas.yaml, kind: express:schema-manifest@1}
+
+  - {id: schema-document-template, file: templates/schema-document.adoc.liquid, kind: file:liquid+adoc}

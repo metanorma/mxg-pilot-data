@@ -1,0 +1,25 @@
+# Case 6: IHO S-4 — a two-level collection of loose-leaf documents.
+#
+# S-4 (the root collection) holds three part collections (Part A, B, C);
+# each part holds its individually numbered Metanorma documents — one
+# document per S-4 loose-leaf booklet (Section 100, 200, …).
+#
+# Every level's bibliographic record is a Relaton model data source
+# (relaton:bibdata@1): S-4's own record here, each part's record in its
+# descriptor. The collection structure is the descriptor itself — the
+# nested descriptors (SPEC §1.5) are recursive, and a part descriptor's
+# data sources are its documents, qualified <part>/<document>
+# (part-a/a-100, part-b/b-200, …). Nothing is restated: no manifest, no
+# order attributes — ordering is handled on the output side. The rendering
+# configuration (s4-views.yaml) declares the collection's views, layouts,
+# output profiles and outputs (the SPA site and the complete-edition PDF).
+
+schema_version: "1"
+id: s4
+
+data_sources:
+  - {id: s4-bibdata, file: s4.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: s4-views, file: s4-views.yaml, kind: file:yaml}
+  - {id: part-a, file: parts/part-a/input.yml, kind: metanorma:collection@1}
+  - {id: part-b, file: parts/part-b/input.yml, kind: metanorma:collection@1}
+  - {id: part-c, file: parts/part-c/input.yml, kind: metanorma:collection@1}

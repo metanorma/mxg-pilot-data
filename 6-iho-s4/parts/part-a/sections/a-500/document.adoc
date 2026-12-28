@@ -1,0 +1,27 @@
+= Section 500 - Exchange of Reproduction Material
+:series: S
+:docnumber: 4
+:partnumber: A
+:title-part: Regulations of the IHO for International (INT) Charts
+:doctype: regulation
+:edition: 4.10.0
+:language: en
+:published-date: 2026-03-01
+:copyright-year: 2026
+:status: in-force
+:committee: hssc
+:workgroup: ncwg
+:mn-document-class: iho
+:mn-output-extensions: xml,html
+:local-cache-only:
+:data-uri-image:
+:toclevels: 3
+:imagesdir: ../../../../../../../wt/iho-s4-collection-graph/sources/part-a/sections/500-exchange-of-reproduction-material/4.9.0/en
+
+// S-4 Part A, Section 500 - Exchange of Reproduction Material — the section's authored AsciiDoc from the IHO S-4
+// publication sources (metanorma/iho-s-4, Edition 4.10.0), included with a
+// level offset: the section heading becomes an h2 and its specifications
+// (a-101, a-110, …) are h3 — the in-document contents of the site page.
+// Specification numbers are IHO-assigned and never renumbered.
+
+include::../../../../../../../wt/iho-s4-collection-graph/sources/part-a/sections/500-exchange-of-reproduction-material/4.9.0/en/section.adoc[leveloffset=+1]

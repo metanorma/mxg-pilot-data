@@ -1,0 +1,27 @@
+= Section 400 - Hydrography and Aids to Navigation
+:series: S
+:docnumber: 4
+:partnumber: C
+:title-part: Chart Specifications of the IHO for Small-Scale International (INT) Charts
+:doctype: specification
+:edition: 4.10.0
+:language: en
+:published-date: 2026-03-01
+:copyright-year: 2026
+:status: in-force
+:committee: hssc
+:workgroup: ncwg
+:mn-document-class: iho
+:mn-output-extensions: xml,html
+:local-cache-only:
+:data-uri-image:
+:toclevels: 3
+:imagesdir: ../../../../../../../wt/iho-s4-collection-graph/sources/part-c/sections/400-hydrography-and-aids-to-navigation/4.10.0/en
+
+// S-4 Part C, Section 400 - Hydrography and Aids to Navigation — the section's authored AsciiDoc from the IHO S-4
+// publication sources (metanorma/iho-s-4, Edition 4.10.0), included with a
+// level offset: the section heading becomes an h2 and its specifications
+// (c-101, c-110, …) are h3 — the in-document contents of the site page.
+// Specification numbers are IHO-assigned and never renumbered.
+
+include::../../../../../../../wt/iho-s4-collection-graph/sources/part-c/sections/400-hydrography-and-aids-to-navigation/4.10.0/en/section.adoc[leveloffset=+1]

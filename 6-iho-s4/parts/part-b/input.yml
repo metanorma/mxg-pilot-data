@@ -1,0 +1,17 @@
+# Part B — a sub-collection of S-4: its own bibliographic record (Relaton
+# model) and its individually numbered loose-leaf documents.
+#
+# The part's loose-leaf booklets: Sections 100–600 — every numbered section of the
+# part, each an independent Metanorma document (Section 100, 200, …).
+
+schema_version: "1"
+id: part-b
+
+data_sources:
+  - {id: bibdata, file: part-b.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: b-100, file: sections/b-100/document.adoc, kind: file:metanorma+adoc}
+  - {id: b-200, file: sections/b-200/document.adoc, kind: file:metanorma+adoc}
+  - {id: b-300, file: sections/b-300/document.adoc, kind: file:metanorma+adoc}
+  - {id: b-400, file: sections/b-400/document.adoc, kind: file:metanorma+adoc}
+  - {id: b-500, file: sections/b-500/document.adoc, kind: file:metanorma+adoc}
+  - {id: b-600, file: sections/b-600/document.adoc, kind: file:metanorma+adoc}

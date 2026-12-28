@@ -1,0 +1,9 @@
+# PDF Reference spine (spec-pdf-core) — input definition.
+# The documents declare their own type, schema and metadata in their headers.
+
+schema_version: "1"
+id: pdf-reference
+
+data_sources:
+  - {id: pdf-reference, file: pdf-reference.adoc, kind: file:metanorma+adoc}
+  - {id: pdf-standard-iso, file: pdf-standard-iso.adoc, kind: file:metanorma+adoc}

@@ -1,0 +1,181 @@
+# The SI Brochure (en) — the include-layer workflow (processes.yml).
+#
+# The second layer of si-brochure-en.adoc is handled explicitly:
+#
+#   si-brochure-en (source file, resolve_includes: false)
+#     → si-brochure-en-root-document   root document model, include:: sites kept
+#   each include source file
+#     → <include>-document             ceradoc.parse → document model
+#   annex-1-en (Edoxen DecisionCollection)
+#     → annex-1-en-adoc                liquid.render → AsciiDoc text
+#     → annex-1-en-document            ceradoc.parse → document model
+#   si-brochure-en-document
+#     → ceradoc.incorporate            root + 13 include documents
+#                                      → bipm document model (standoc:bipm-standard-document@1)
+#   → si-brochure-en-html              metanorma.html → Metanorma HTML
+#
+# MODELS is the model graph: the targets the workflow produces, each with
+# its kind. The source models (si-brochure-en, the 12 section sources,
+# annex-1-en, annex-1-en-template) are declared in input.yml — id = target
+# name, kind + location. A process step binds its input ports to the targets
+# it requires and names the target its `output` produces; the dependency
+# graph is resolved from target names — model driven, not step driven.
+# `args` is omitted when there is nothing to pass.
+
+schema_version: "1"
+id: si-brochure-en-includes-processes
+
+models:
+  # --- produced targets (the data-source models are declared in input.yml:
+  #     id = target name, kind + location)
+  - {id: si-brochure-en-root-document, kind: ceradoc:document@1}
+  - {id: section-00-abstract-document, kind: ceradoc:document@1}
+  - {id: section-00-preface-document, kind: ceradoc:document@1}
+  - {id: section-01-introduction-document, kind: ceradoc:document@1}
+  - {id: section-02-system-of-units-document, kind: ceradoc:document@1}
+  - {id: section-03-multiples-document, kind: ceradoc:document@1}
+  - {id: section-04-non-si-units-document, kind: ceradoc:document@1}
+  - {id: section-05-unit-symbols-document, kind: ceradoc:document@1}
+  - {id: section-99-bibliography-document, kind: ceradoc:document@1}
+  - {id: annex-1-en-adoc, kind: file:metanorma+adoc}
+  - {id: annex-1-en-document, kind: ceradoc:document@1}
+  - {id: section-a2-important-units-document, kind: ceradoc:document@1}
+  - {id: section-a3-photochemical-document, kind: ceradoc:document@1}
+  - {id: sib-a4-en-body-document, kind: ceradoc:document@1}
+  - {id: section-a5-sigles-document, kind: ceradoc:document@1}
+  - {id: si-brochure-en-document, kind: standoc:bipm-standard-document@1}
+  - {id: si-brochure-en-html, kind: file:metanorma+html}
+
+processes:
+  # --- the root document model: its include:: directives stay as the
+  #     incorporation sites (resolve_includes: false)
+  - id: si-brochure-en-root-parse
+    processor: ceradoc
+    method: parse
+    args:
+      resolve_includes: false
+    input:
+      source: si-brochure-en
+    output: si-brochure-en-root-document
+
+  # --- the plain includes: source file → document model
+  - id: section-00-abstract-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-00-abstract
+    output: section-00-abstract-document
+  - id: section-00-preface-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-00-preface
+    output: section-00-preface-document
+  - id: section-01-introduction-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-01-introduction
+    output: section-01-introduction-document
+  - id: section-02-system-of-units-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-02-system-of-units
+    output: section-02-system-of-units-document
+  - id: section-03-multiples-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-03-multiples
+    output: section-03-multiples-document
+  - id: section-04-non-si-units-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-04-non-si-units
+    output: section-04-non-si-units-document
+  - id: section-05-unit-symbols-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-05-unit-symbols
+    output: section-05-unit-symbols-document
+  - id: section-99-bibliography-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-99-bibliography
+    output: section-99-bibliography-document
+  - id: section-a2-important-units-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-a2-important-units
+    output: section-a2-important-units-document
+  - id: section-a3-photochemical-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-a3-photochemical
+    output: section-a3-photochemical-document
+  - id: sib-a4-en-body-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: sib-a4-en-body
+    output: sib-a4-en-body-document
+  - id: section-a5-sigles-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: section-a5-sigles
+    output: section-a5-sigles-document
+
+  # --- annex 1: edoxen model → Liquid text → ceradoc model
+  - id: annex-1-en-render
+    processor: liquid
+    method: render
+    input:
+      model: annex-1-en
+      template: annex-1-en-template
+    output: annex-1-en-adoc
+  - id: annex-1-en-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: annex-1-en-adoc
+    output: annex-1-en-document
+
+  # --- incorporate the 13 include documents into the root at its
+  #     include:: sites, in include order → the bipm document model
+  - id: si-brochure-en-incorporate
+    processor: ceradoc
+    method: incorporate
+    input:
+      document: si-brochure-en-root-document
+      includes:
+        - section-00-abstract-document
+        - section-00-preface-document
+        - section-01-introduction-document
+        - section-02-system-of-units-document
+        - section-03-multiples-document
+        - section-04-non-si-units-document
+        - section-05-unit-symbols-document
+        - section-99-bibliography-document
+        - annex-1-en-document
+        - section-a2-important-units-document
+        - section-a3-photochemical-document
+        - sib-a4-en-body-document
+        - section-a5-sigles-document
+    output: si-brochure-en-document
+
+  # --- the bipm document model → the Metanorma HTML document
+  - id: si-brochure-en-compile
+    processor: metanorma
+    method: html
+    args:
+      validate: false
+    input:
+      document: si-brochure-en-document
+    output: si-brochure-en-html

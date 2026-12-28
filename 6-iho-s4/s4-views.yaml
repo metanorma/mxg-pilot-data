@@ -1,0 +1,113 @@
+# S-4 collection views, output layouts and outputs — the rendering
+# configuration (Metanorma::Document::Collection::RenderingConfiguration).
+#
+# Views select collection-graph entries by kind; layouts map view entries to
+# output envelopes without splitting or duplicating content; outputs bind
+# kind + view + layout + profile + destination. The stage names the
+# collection and edition the graph is scoped to.
+#
+# Outputs:
+#   site_spa         — the SPA site bundle: left navigation S-4 > Parts >
+#                      Sections, in-document contents on the right, all
+#                      cross-document anchors routed
+#   site_static      — the same site, one self-contained HTML page per route
+#   complete_edition — the single publication PDF: every part and section
+#                      of the edition in one PDF (leaves grouped by edition
+#                      root, composed under the S-4 record)
+
+schema_version: "1"
+
+collection: s4
+edition: "4.10.0"
+
+variants:
+  edition: "4.10.0"
+  locale: en
+  language: en
+  script: Latn
+  stage: in-force
+
+views:
+  - name: leaf-pages
+    description: >-
+      One entry per loose-leaf Section (or Annex) document.
+    query:
+      predicates:
+        - field: kind
+          operator: in
+          values: [section, annex]
+
+  - name: site-pages
+    description: >-
+      Routable site entries: the publication, its parts and every leaf
+      section.
+    query:
+      predicates:
+        - field: kind
+          operator: in
+          values: [publication, part, section, annex]
+
+layouts:
+  - name: complete-edition-envelopes
+    strategy: grouped
+    group_by: root
+    path_template: "editions/{group_slug}/s4-complete-edition.pdf"
+
+  - name: site-routes
+    strategy: one-entry-per-route
+    path_template: "{ancestor_path}/{slug}.html"
+
+  - name: site-static-files
+    strategy: one-entry-per-file
+    path_template: "{ancestor_path}/{slug}.html"
+
+# The IHO flavor owns the site design: its profile data package
+# (metanorma-iho data/iho — site.yaml, theme.yaml, assets/) is the brand,
+# palette, typography and labels source; the print stylesheet is the
+# flavor's publication XSL.
+profiles:
+  - name: site-web
+    kind: site
+    version: "1"
+    source: flavor
+    options:
+      flavor: iho
+  - name: print-pdf
+    kind: pdf
+    version: "1"
+    options:
+      stylesheet: "gem:metanorma-iho/lib/isodoc/iho/iho.specification.xsl"
+
+outputs:
+  - name: site_spa
+    kind: site-spa
+    view: site-pages
+    layout: site-routes
+    profile: site-web
+    destination: _site
+    options:
+      runtime_contract: site-bundle/v1
+
+  - name: site_static
+    kind: site-static
+    view: site-pages
+    layout: site-static-files
+    profile: site-web
+    destination: _site-static
+
+  - name: complete_edition
+    kind: pdf
+    view: leaf-pages
+    layout: complete-edition-envelopes
+    profile: print-pdf
+    destination: editions
+
+site:
+  base_url: https://iho.int/s-4
+  start_route: s4-en.html
+  routing_policy:
+    html_extension_style: default
+    trailing_slash: false
+    case_sensitive: false
+  metadata:
+    title: IHO S-4

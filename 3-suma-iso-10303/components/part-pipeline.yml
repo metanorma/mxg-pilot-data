@@ -1,0 +1,132 @@
+# SMOL part pipeline — a reusable component: one ISO 10303 part is its
+# bibliographic record (Relaton model), its source document, its EXPRESS
+# schema manifest and the schema clause models used for cross-document
+# resolution. The schema manifest yields the plain schemas and the schema
+# documents (compiled); the document is preprocessed, parsed, the dependency
+# clauses attached, and compiled (presentation XML + HTML) — the collection's
+# document for the part.
+#
+# The expansion binds the part's own sources by convention: `bibdata` is the
+# part descriptor's `bibdata` data source, `document` and `schemas` its
+# children of those names.
+
+schema_version: "1"
+id: smol-components
+
+components:
+  - id: part-schema-clauses
+    inputs:
+      schemas:
+        kind: express:schema-manifest@1
+        description: the part's EXPRESS schema manifest
+    outputs:
+      clauses: schema-clauses
+    models:
+      - {id: schema-collection, kind: express:collection@1}
+      - {id: schema-clauses, kind: file:metanorma+adoc}
+    processes:
+      - id: collect-schemas
+        processor: expressir
+        method: collection
+        input:
+          manifest: $in.schemas
+        output: schema-collection
+      - id: render-schema-clauses
+        processor: expressir
+        method: clauses
+        input:
+          collection: schema-collection
+        output: schema-clauses
+
+  - id: part
+    inputs:
+      bibdata:
+        kind: relaton:bibdata@1
+        description: the part's own bibliographic record (Relaton model)
+      document:
+        kind: file:metanorma+adoc
+        description: the part's source document
+      schemas:
+        kind: express:schema-manifest@1
+        description: the part's EXPRESS schema manifest
+      schema_document_template:
+        kind: file:liquid+adoc
+        description: the schema document Liquid template
+      dependency_clauses:
+        kind: [file:metanorma+adoc]
+        description: schema clause models used for cross-document resolution
+    outputs:
+      bibdata: $in.bibdata
+      documents: attached-document
+      html: part-html
+      schema_html: schema-docs-html
+      plain_schemas: plain-schemas
+    models:
+      - {id: schema-collection, kind: express:collection@1}
+      - {id: plain-schemas, kind: express:plain-schema-set@1}
+      - {id: schema-docs-adoc, kind: metanorma:document-set@1}
+      - {id: schema-docs-html, kind: metanorma:html-set@1}
+      - {id: preprocessed-document, kind: file:metanorma+adoc}
+      - {id: parsed-document, kind: ceradoc:document@1}
+      - {id: attached-document, kind: ceradoc:document@1}
+      - {id: part-html, kind: metanorma:html-set@1}
+    processes:
+      - id: collect-schemas
+        processor: expressir
+        method: collection
+        input:
+          manifest: $in.schemas
+        output: schema-collection
+      - id: export-plain-schemas
+        processor: expressir
+        method: export
+        input:
+          collection: schema-collection
+        args:
+          source_root: ~/src/mn/iso-10303/schemas
+        output: plain-schemas
+      - id: render-schema-docs
+        processor: expressir
+        method: schema-documents
+        input:
+          collection: schema-collection
+          template: $in.schema_document_template
+        output: schema-docs-adoc
+      - id: compile-schema-docs
+        processor: metanorma
+        method: compile-documents
+        input:
+          documents: schema-docs-adoc
+        args:
+          validate: false
+        output: schema-docs-html
+      - id: preprocess-document
+        processor: metanorma
+        method: preprocess
+        input:
+          document: $in.document
+          collection: schema-collection
+        output: preprocessed-document
+      - id: parse-document
+        processor: ceradoc
+        method: parse
+        args:
+          allow_unsafe: true
+        input:
+          source: preprocessed-document
+        output: parsed-document
+      - id: attach-schema-clauses
+        processor: ceradoc
+        method: attach
+        input:
+          document: parsed-document
+          attachments: $in.dependency_clauses
+        output: attached-document
+      - id: compile-document
+        processor: metanorma
+        method: compile-documents
+        input:
+          documents: attached-document
+        args:
+          validate: false
+        output: part-html

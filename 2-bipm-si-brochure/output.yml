@@ -1,0 +1,18 @@
+# The SI Brochure (en) — output definition (output.yml): the artifacts.
+#
+# Each output is a process instance over the `files` processor method
+# (`files.write`): the `model` port binds a target, the `destination` arg
+# names the directory to write the file into — the file model is written as
+# it is (no rendering).
+
+schema_version: "1"
+id: si-brochure-en-output
+
+outputs:
+  - id: si-brochure-en-html
+    processor: files
+    method: write
+    input:
+      model: si-brochure-en-html
+    args:
+      destination: si-brochure-en

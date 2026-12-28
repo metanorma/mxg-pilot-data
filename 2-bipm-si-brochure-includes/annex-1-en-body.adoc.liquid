@@ -1,0 +1,20 @@
+{% assign first = decisions | first %}{% assign first_id = first.identifier | first %}{% if first_id.prefix == "CGPM" or first_id.prefix == "CIPM" %}
+== {{ metadata.title | where: "spelling", "eng" | map: "value" | first }}
+
+{% for d in decisions %}=== {{ d.title | where: "spelling", "eng" | map: "value" | first }}
+
+{% assign d_id = d.identifier | first %}{% if d_id %}Identifier: {{ d_id.prefix }} {{ d_id.number }} ({{ d.kind }}).
+
+{% endif %}{% for x in d.considerations %}.{{ x.type | capitalize }}
+
+{{ x.message | where: "spelling", "eng" | map: "value" | first }}
+
+{% endfor %}{% for x in d.approvals %}.{{ x.type | capitalize }}
+
+{{ x.message | where: "spelling", "eng" | map: "value" | first }}
+
+{% endfor %}{% for x in d.actions %}.{{ x.type | capitalize }}
+
+{{ x.message | where: "spelling", "eng" | map: "value" | first }}
+
+{% endfor %}{% endfor %}{% endif %}

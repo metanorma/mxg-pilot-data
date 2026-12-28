@@ -1,0 +1,33 @@
+# IHO S-4 — the root collection's bibliographic record (Relaton model,
+# relaton:bibdata@1): the publication's own identity. Ed. 4.10.0,
+# March 2026, International Hydrographic Organization. The three parts
+# are the collection's own data sources (see input.yml); the record does
+# not list them — the collection structure is the descriptor.
+title:
+  - language: en
+    type: title-main
+    content: IHO S-4
+  - language: en
+    type: title-intro
+    content: Regulations of the IHO for International (INT) Charts and Chart Specifications of the IHO
+type: collection
+docidentifier:
+  - type: iho
+    primary: true
+    content: IHO S-4 (all parts)
+edition:
+  content: "4.10.0"
+date:
+  - type: created
+    text: "2026-03"
+language:
+  - en
+copyright:
+  - owner:
+      organization:
+        name:
+          - language: en
+            content: International Hydrographic Organization
+        abbreviation:
+          content: IHO
+    from: "2026"

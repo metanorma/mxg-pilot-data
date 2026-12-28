@@ -1,0 +1,12 @@
+# Activity (ISO 10303-1047) — the part's input definition.
+#
+# The document declares its own type, schema and metadata in its header.
+# The schemas.yaml EXPRESS manifest is an express:schema-manifest@1 source
+# attached at the _schemas anchor.
+
+schema_version: "1"
+id: activity
+
+data_sources:
+  - {id: document, file: document.adoc, kind: file:metanorma+adoc}
+  - {id: schemas, file: schemas.yaml, kind: express:schema-manifest@1, attach_to: _schemas}

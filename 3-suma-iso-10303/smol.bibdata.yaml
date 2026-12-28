@@ -1,0 +1,38 @@
+# SMOL — the collection's bibliographic record (Relaton model, relaton:bibdata@1):
+# the STEP Resource Library (SRL) test collection, ISO 10303 Parts 41–43.
+# The parts' records are in their descriptors (documents/iso-10303-4N/).
+title:
+- language: en
+  type: title-intro
+  content: Automation systems and integration -- Product data representation and exchange
+- language: fr
+  type: title-intro
+  content: Systèmes d'automatisation et intégration -- Représentation et échange de données de produits
+- language: en
+  type: title-main
+  content: Test for STEP Resource Library (SRL)
+- language: fr
+  type: title-main
+  content: Test pour la Bibliothèque de ressources STEP
+type: standard
+docidentifier:
+- type: srl
+  primary: true
+  content: 2025(E)
+edition:
+  content: '12'
+date:
+- type: published
+  text: '2025'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Organization for Standardization
+      abbreviation:
+        content: ISO
+  from: '2025'

@@ -1,0 +1,47 @@
+# The SI Brochure (en) — workflow definition (processes.yml).
+#
+# One adoc source → the ceradoc document model → Metanorma HTML.
+#
+# MODELS — the model graph: the targets the workflow produces, each with
+# its kind. The source model (si-brochure-en, file:metanorma+adoc) is
+# declared in input.yml — its id is the target name, its kind and its
+# location (file:) are declared there.
+#   si-brochure-en-document  ceradoc:document@1    produced by ceradoc.parse
+#   si-brochure-en-html      file:metanorma+html   produced by metanorma.html
+#
+# PROCESSES — a step binds its input ports to the targets it requires and
+# names the target its `output` produces. Targets are referenced by name
+# only (rake/make-style: a target is the name of the thing being built), and
+# the dependency graph is resolved from target names — model driven, not
+# step driven: to build target T, find the step whose `output` is T, then
+# the targets its input ports require.
+#
+# Kinds are declared once per target (produced targets in `models:`, data
+# sources in input.yml) and once per method in the processor catalogue
+# (processors.yml: `processor: ceradoc, method: parse`); validate checks
+# every edge against both. `args` is omitted when there is nothing to pass;
+# `needs` and `provides` are native node attributes, never declared here.
+
+schema_version: "1"
+id: si-brochure-en-processes
+
+models:
+  - {id: si-brochure-en-document, kind: ceradoc:document@1}
+  - {id: si-brochure-en-html, kind: file:metanorma+html}
+
+processes:
+  - id: si-brochure-en-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: si-brochure-en
+    output: si-brochure-en-document
+
+  - id: si-brochure-en-compile
+    processor: metanorma
+    method: html
+    args:
+      validate: false
+    input:
+      document: si-brochure-en-document
+    output: si-brochure-en-html

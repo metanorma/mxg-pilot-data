@@ -1,0 +1,78 @@
+# Case 1 — the SI Brochure suite (site manifest): the input definition.
+#
+# Every document declares its own type, schema and metadata in its header
+# (:docnumber:, :doctype:, :language:, :edition:, titles …); nothing about a
+# document is restated here.
+
+schema_version: "1"
+id: si-brochure-suite
+
+data_sources:
+  - {id: guide-ccem-ampere-realization-2018, file: sources/guide-ccem-ampere-realization/2018/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: guide-ccl-metre-realization-1-2019, file: sources/guide-ccl-metre-realization-1/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: guide-ccl-metre-realization-2-2019, file: sources/guide-ccl-metre-realization-2/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: guide-ccl-metre-realization-3-2019, file: sources/guide-ccl-metre-realization-3/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: guide-ccm-kilogram-calibration-2019, file: sources/guide-ccm-kilogram-calibration/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: guide-ccm-kilogram-dissemination-2019, file: sources/guide-ccm-kilogram-dissemination/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-ampere-definition-2019, file: sources/mep-ampere-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-candela-rapport-2020, file: sources/mep-candela-rapport/2020/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-candela-definition-2019, file: sources/mep-candela-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-candela-definition-2021, file: sources/mep-candela-definition/2021/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kelvin-absolute-2012, file: sources/mep-kelvin-absolute/2012/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kelvin-absolute-uncertainty-2018, file: sources/mep-kelvin-absolute-uncertainty/2018/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-metre-definition-2019, file: sources/mep-metre-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kelvin-definition-2019, file: sources/mep-kelvin-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kelvin-lt-johnson-noise-2019, file: sources/mep-kelvin-lt-johnson-noise/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kelvin-relative-2017, file: sources/mep-kelvin-relative/2017/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kilogram-definition-2020, file: sources/mep-kilogram-definition/2020/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-kilogram-definition-2021, file: sources/mep-kilogram-definition/2021/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-mole-definition-2019, file: sources/mep-mole-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-second-definition-2019, file: sources/mep-second-definition/2019/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-um3_39-CH4-2003, file: sources/rec-values/mep-wgfs-um3_39-CH4/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-spectral-lamp-2003, file: sources/rec-values/mep-wgfs-spectral-lamp/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-um1_54-C2H2-2019, file: sources/rec-values/mep-wgfs-um1_54-C2H2/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm729-Ca_411THz-2019, file: sources/rec-values/mep-wgfs-nm729-Ca_411THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm778-Rb-2005, file: sources/rec-values/mep-wgfs-nm778-Rb/2005/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm698-87Sr_429THz-2019, file: sources/rec-values/mep-wgfs-nm698-87Sr_429THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm237-115In_1267THz-2017, file: sources/rec-values/mep-wgfs-nm237-115In_1267THz/2017/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm237-115In_1267THz-2021, file: sources/rec-values/mep-wgfs-nm237-115In_1267THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm436-171Yb_688THz-2015, file: sources/rec-values/mep-wgfs-nm436-171Yb_688THz/2015/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm436-171Yb_688THz-2021, file: sources/rec-values/mep-wgfs-nm436-171Yb_688THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm606-Kr-2003, file: sources/rec-values/mep-wgfs-nm606-Kr/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm266-199Hg_1129THz-2017, file: sources/rec-values/mep-wgfs-nm266-199Hg_1129THz/2017/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm266-199Hg_1129THz-2021, file: sources/rec-values/mep-wgfs-nm266-199Hg_1129THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-cm4_4-Rb_6-835GHz-2019, file: sources/rec-values/mep-wgfs-cm4_4-Rb_6-835GHz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm467-171Yb_642THz-2019, file: sources/rec-values/mep-wgfs-nm467-171Yb_642THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm467-171Yb_642THz-2021, file: sources/rec-values/mep-wgfs-nm467-171Yb_642THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm531-I2-2015, file: sources/rec-values/mep-wgfs-nm531-I2/2015/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm515-I2-2015, file: sources/rec-values/mep-wgfs-nm515-I2/2015/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm780-Rb-2019, file: sources/rec-values/mep-wgfs-nm780-Rb/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm612-I2-2003, file: sources/rec-values/mep-wgfs-nm612-I2/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm633-I2-2003, file: sources/rec-values/mep-wgfs-nm633-I2/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm578-171Yb_518THz-2019, file: sources/rec-values/mep-wgfs-nm578-171Yb_518THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm633-HeNe-2019, file: sources/rec-values/mep-wgfs-nm633-HeNe/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm576-I2-2003, file: sources/rec-values/mep-wgfs-nm576-I2/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm543-I2-2003, file: sources/rec-values/mep-wgfs-nm543-I2/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm532-I2-2019, file: sources/rec-values/mep-wgfs-nm532-I2/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm243-H_1233THz-2015, file: sources/rec-values/mep-wgfs-nm243-H_1233THz/2015/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-um10_3-OsO4-2003, file: sources/rec-values/mep-wgfs-um10_3-OsO4/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm640-I2-2003, file: sources/rec-values/mep-wgfs-nm640-I2/2003/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm267-27Al_1121THz-2013, file: sources/rec-values/mep-wgfs-nm267-27Al_1121THz/2013/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm267-27Al_1121THz-2021, file: sources/rec-values/mep-wgfs-nm267-27Al_1121THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm657-Ca-2005, file: sources/rec-values/mep-wgfs-nm657-Ca/2005/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm674-88Sr_445THz-2019, file: sources/rec-values/mep-wgfs-nm674-88Sr_445THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm698-88Sr_429THz-2019, file: sources/rec-values/mep-wgfs-nm698-88Sr_429THz/2019/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm282-199Hg_1065THz-2013, file: sources/rec-values/mep-wgfs-nm282-199Hg_1065THz/2013/document.adoc, kind: file:metanorma+adoc}
+  - {id: mep-wgfs-nm282-199Hg_1065THz-2021, file: sources/rec-values/mep-wgfs-nm282-199Hg_1065THz/2021/document.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-a3-en, file: sources/si-brochure-a3/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-a3-fr, file: sources/si-brochure-a3/document-fr.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-fr, file: sources/si-brochure/3.01/si-brochure-fr.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-en, file: sources/si-brochure/3.01/si-brochure-en.adoc, kind: file:metanorma+adoc}
+  - {id: sib-a1-fr, file: sources/si-brochure/3.01/sib-a1-fr.adoc, kind: file:metanorma+adoc}
+  - {id: sib-a1-en, file: sources/si-brochure/3.01/sib-a1-en.adoc, kind: file:metanorma+adoc}
+  - {id: sib-a4-fr, file: sources/si-brochure/3.01/sib-a4-fr.adoc, kind: file:metanorma+adoc}
+  - {id: sib-a4-en, file: sources/si-brochure/3.01/sib-a4-en.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-concise-en, file: sources/si-brochure-concise/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-concise-fr, file: sources/si-brochure-concise/document-fr.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-faq-en, file: sources/si-brochure-faq/document-en.adoc, kind: file:metanorma+adoc}
+  - {id: si-brochure-faq-fr, file: sources/si-brochure-faq/document-fr.adoc, kind: file:metanorma+adoc}

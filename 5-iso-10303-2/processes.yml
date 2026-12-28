@@ -1,0 +1,78 @@
+# Case 5: ISO 10303-2 STEP Vocabulary — the workflow (processes.yml).
+#
+# The vocabulary document (iso-10303-2-document, file:metanorma+adoc) →
+# the ceradoc document model → Metanorma HTML. The Glossarist
+# concept roots load into concept sets (glossarist.concepts) and the YAML
+# data sources render to text (datastruct.data2text).
+
+schema_version: "1"
+id: iso-10303-2-processes
+
+models:
+  - {id: concepts-general-set, kind: glossarist:concept-set@1}
+  - {id: concepts-stepmod-set, kind: glossarist:concept-set@1}
+  - {id: clause-3-groups-text, kind: file:metanorma+adoc}
+  - {id: resource-sections-text, kind: file:metanorma+adoc}
+  - {id: module-sections-text, kind: file:metanorma+adoc}
+  - {id: bib-text, kind: file:metanorma+adoc}
+  - {id: iso-10303-2-model, kind: ceradoc:document@1}
+  - {id: iso-10303-2-html, kind: file:metanorma+html}
+
+processes:
+  - id: concepts-general-load
+    processor: glossarist
+    method: concepts
+    input:
+      concepts: concepts-general
+    output: concepts-general-set
+
+  - id: concepts-stepmod-load
+    processor: glossarist
+    method: concepts
+    input:
+      concepts: concepts-stepmod
+    output: concepts-stepmod-set
+
+  - id: clause-3-groups-data2text
+    processor: datastruct
+    method: data2text
+    input:
+      data: clause-3-groups
+    output: clause-3-groups-text
+
+  - id: resource-sections-data2text
+    processor: datastruct
+    method: data2text
+    input:
+      data: resource-sections
+    output: resource-sections-text
+
+  - id: module-sections-data2text
+    processor: datastruct
+    method: data2text
+    input:
+      data: module-sections
+    output: module-sections-text
+
+  - id: bib-data2text
+    processor: datastruct
+    method: data2text
+    input:
+      data: bib
+    output: bib-text
+
+  - id: iso-10303-2-parse
+    processor: ceradoc
+    method: parse
+    input:
+      source: iso-10303-2-document
+    output: iso-10303-2-model
+
+  - id: iso-10303-2-compile
+    processor: metanorma
+    method: html
+    args:
+      validate: false
+    input:
+      document: iso-10303-2-model
+    output: iso-10303-2-html

@@ -1,0 +1,80 @@
+# S-4 workflow definition (processes.yml).
+#
+# Document level — the part pipeline is a component
+# (components/part-pipeline.yml) expanded over the root descriptor's three
+# part members: every part's documents are parsed into ceradoc document
+# models and compiled as one HTML document set. The member descriptors
+# decide the part sources — the expansion binds `bibdata` and the member's
+# `file:metanorma+adoc` sources by convention; nothing is restated per part.
+#
+# Collection level — the document-collection pipeline
+# (Metanorma::Document::Collection) over the parts' records, documents and
+# compiled HTML: the collection graph (publication → edition → part →
+# section → clause) is built once; the rendering configuration
+# (s4-views.yaml) drives the two deliverables — the SPA site bundle and the
+# single publication PDF of the complete edition.
+
+include:
+  - components/part-pipeline.yml
+
+schema_version: "1"
+id: s4-processes
+
+models:
+  - {id: s4-collection-graph, kind: metanorma:collection-graph@1}
+  - {id: s4-site, kind: metanorma:site-spa@1}
+  - {id: s4-site-static, kind: metanorma:site-static@1}
+  - {id: s4-edition, kind: file:metanorma+pdf}
+
+processes:
+  - id: s4-build-collection-graph
+    processor: metanorma
+    method: collection-graph
+    input:
+      bibdata: s4-bibdata
+      parts: "$expansion.parts.bibdata"
+      documents: "$expansion.parts.documents"
+      configuration: s4-views
+    output: s4-collection-graph
+
+  - id: s4-render-site
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_spa
+    input:
+      graph: s4-collection-graph
+      configuration: s4-views
+      html: "$expansion.parts.html"
+    output: s4-site
+
+  - id: s4-render-site-static
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_static
+    input:
+      graph: s4-collection-graph
+      configuration: s4-views
+      html: "$expansion.parts.html"
+    output: s4-site-static
+
+  - id: s4-render-edition
+    processor: metanorma
+    method: collection-pdf
+    args:
+      output: complete_edition
+    input:
+      graph: s4-collection-graph
+      configuration: s4-views
+      html: "$expansion.parts.html"
+      bibdata: s4-bibdata
+    output: s4-edition
+
+expansions:
+  - id: parts
+    component: part
+    members:
+      - part-a
+      - part-b
+      - part-c

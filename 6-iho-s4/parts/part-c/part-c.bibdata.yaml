@@ -1,0 +1,31 @@
+# IHO S-4 Part C — the part collection's bibliographic record (Relaton
+# model, relaton:bibdata@1): the S-4 series, part number C, ed. 4.10.0.
+# The part's loose-leaf documents are its data sources (see input.yml).
+title:
+  - language: en
+    type: title-main
+    content: Chart Specifications of the IHO for Small-Scale International (INT) Charts
+  - language: en
+    type: title-intro
+    content: Regulations of the IHO for International (INT) Charts and Chart Specifications of the IHO
+type: collection
+docidentifier:
+  - type: iho
+    primary: true
+    content: IHO S-4 Part C
+edition:
+  content: "4.10.0"
+date:
+  - type: published
+    text: "2026-03-01"
+language:
+  - en
+copyright:
+  - owner:
+      organization:
+        name:
+          - language: en
+            content: International Hydrographic Organization
+        abbreviation:
+          content: IHO
+    from: "2026"

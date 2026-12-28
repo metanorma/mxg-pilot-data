@@ -1,0 +1,19 @@
+# PDF Association Documents — input definition (mn-samples-pdfa).
+# Documents declare their own type, schema and metadata in their headers.
+
+schema_version: "1"
+id: pdfa-documents
+
+data_sources:
+  - {id: an-hdr-faq, file: sources/an-hdr-faq/document.adoc, kind: file:metanorma+adoc}
+  - {id: an-pdf20-001, file: sources/an-pdf20-001/document.adoc, kind: file:metanorma+adoc}
+  - {id: an-pdf20-002, file: sources/an-pdf20-002/document.adoc, kind: file:metanorma+adoc}
+  - {id: an-pdf20-003, file: sources/an-pdf20-003/document.adoc, kind: file:metanorma+adoc}
+  - {id: an-ppm, file: sources/an-ppm/document.adoc, kind: file:metanorma+adoc}
+  - {id: bpg-pdfua-conform, file: sources/bpg-pdfua-conform/document.adoc, kind: file:metanorma+adoc}
+  - {id: bpg-tagged-pdf-syntax, file: sources/bpg-tagged-pdf-syntax/document.adoc, kind: file:metanorma+adoc}
+  - {id: spec-eapdf, file: sources/spec-eapdf/document.adoc, kind: file:metanorma+adoc}
+  - {id: spec-pdf-declarations, file: sources/spec-pdf-declarations/document.adoc, kind: file:metanorma+adoc}
+  - {id: spec-wtpdf, file: sources/spec-wtpdf/document.adoc, kind: file:metanorma+adoc}
+  - {id: tn-0010, file: sources/tn-0010/document.adoc, kind: file:metanorma+adoc}
+  - {id: bpg-vdp-designer, file: sources/bpg-vdp-designer/document.adoc, kind: file:metanorma+adoc}

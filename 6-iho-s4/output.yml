@@ -1,0 +1,37 @@
+# S-4 output definition (output.yml): the two deliverables.
+#
+#   s4-site    — the SPA site bundle (left navigation S-4 > Parts >
+#                Sections, in-document contents on the right, every
+#                cross-document anchor routed) written to _site/
+#   s4-site-static — the same site as self-contained HTML pages, one per
+#                route, written to _site-static/
+#   s4-edition — the single publication PDF of the complete edition (all
+#                parts and sections) written as s4-complete-edition.pdf
+
+schema_version: "1"
+id: s4-output
+
+outputs:
+  - id: s4-site
+    processor: files
+    method: write
+    input:
+      model: s4-site
+    args:
+      destination: _site
+
+  - id: s4-site-static
+    processor: files
+    method: write
+    input:
+      model: s4-site-static
+    args:
+      destination: _site-static
+
+  - id: s4-edition
+    processor: files
+    method: write
+    input:
+      model: s4-edition
+    args:
+      destination: .

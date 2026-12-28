@@ -1,0 +1,17 @@
+# The SI Brochure (en) — the include-layer configuration's artifacts.
+#
+# Each output is a process instance over the `files` processor method
+# (`files.write`): the `model` port binds a target, the `destination` arg
+# names the directory to write the file into.
+
+schema_version: "1"
+id: si-brochure-en-includes-output
+
+outputs:
+  - id: si-brochure-en-html
+    processor: files
+    method: write
+    input:
+      model: si-brochure-en-html
+    args:
+      destination: si-brochure-en

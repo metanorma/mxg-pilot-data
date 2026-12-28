@@ -1,0 +1,14 @@
+# mxg run outputs: step directories, sites, edition PDFs, compile logs and caches
+build/
+_site/
+_site-static/
+editions/
+*.pdf
+document.html
+document.xml
+document.presentation.xml
+*.asciidoc.log.txt
+relaton/
+.diagnostics.json
+*.abort
+.DS_Store

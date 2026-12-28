@@ -1,0 +1,46 @@
+# S-4 part pipeline — a reusable component: one part of the collection is
+# its bibliographic record (Relaton model) and its loose-leaf document
+# sources; the part's documents are parsed into ceradoc document models
+# (with their needs and provides) and compiled as one document set.
+#
+# The expansion binds the part's own sources by convention: `bibdata` is
+# the part descriptor's `bibdata` data source, `documents` every source of
+# the part of the port's kind (file:metanorma+adoc) — the descriptor
+# decides the members, no per-part workflow blocks are repeated.
+
+schema_version: "1"
+id: s4-components
+
+components:
+  - id: part
+    inputs:
+      bibdata:
+        kind: relaton:bibdata@1
+        description: the part's own bibliographic record (Relaton model)
+      documents:
+        kind: [file:metanorma+adoc]
+        description: the part's loose-leaf document sources
+    outputs:
+      bibdata: $in.bibdata
+      documents: parsed-documents
+      html: part-html
+    models:
+      - {id: parsed-documents, kind: metanorma:document-set@1}
+      - {id: part-html, kind: metanorma:html-set@1}
+    processes:
+      - id: parse-documents
+        processor: ceradoc
+        method: parse-documents
+        args:
+          allow_unsafe: true
+        input:
+          sources: $in.documents
+        output: parsed-documents
+      - id: compile-documents
+        processor: metanorma
+        method: compile-documents
+        args:
+          validate: false
+        input:
+          documents: parsed-documents
+        output: part-html

@@ -1,0 +1,17 @@
+# Part C — a sub-collection of S-4: its own bibliographic record (Relaton
+# model) and its individually numbered loose-leaf documents.
+#
+# The part's loose-leaf booklets: Sections 100–500 and Appendix A — every numbered section of the
+# part, each an independent Metanorma document (Section 100, 200, …).
+
+schema_version: "1"
+id: part-c
+
+data_sources:
+  - {id: bibdata, file: part-c.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: c-100, file: sections/c-100/document.adoc, kind: file:metanorma+adoc}
+  - {id: c-200, file: sections/c-200/document.adoc, kind: file:metanorma+adoc}
+  - {id: c-300, file: sections/c-300/document.adoc, kind: file:metanorma+adoc}
+  - {id: c-400, file: sections/c-400/document.adoc, kind: file:metanorma+adoc}
+  - {id: c-500, file: sections/c-500/document.adoc, kind: file:metanorma+adoc}
+  - {id: c-appendix-a, file: sections/c-appendix-a/document.adoc, kind: file:metanorma+adoc}

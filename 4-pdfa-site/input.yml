@@ -1,0 +1,11 @@
+# Case 4: PDFA site — the input definition.
+#
+# Each source repository owns its document list in its own input.yml;
+# the documents declare their own type, schema and metadata in their headers.
+
+schema_version: "1"
+id: pdfa
+
+data_sources:
+  - {id: pdfa-documents, file: sources/mn-samples-pdfa/input.yml, kind: metanorma:collection@1, attributes: {role: members}}
+  - {id: pdf-reference, file: sources/spec-pdf-core/sources/pdf-reference/input.yml, kind: metanorma:collection@1, attributes: {role: spine}, aliases: [ISO 32000-2]}

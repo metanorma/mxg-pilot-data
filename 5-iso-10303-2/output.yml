@@ -1,0 +1,17 @@
+# Case 5: ISO 10303-2 STEP Vocabulary — output definition (output.yml).
+#
+# Each output is a process instance over the `files` processor method
+# (`files.write`): the `model` port binds a target, the `destination` arg
+# names the directory to write the file into.
+
+schema_version: "1"
+id: iso-10303-2-output
+
+outputs:
+  - id: iso-10303-2-html
+    processor: files
+    method: write
+    input:
+      model: iso-10303-2-html
+    args:
+      destination: iso-10303-2

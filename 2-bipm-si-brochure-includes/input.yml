@@ -1,0 +1,37 @@
+# The SI Brochure (en) — the include-layer configuration (second layer).
+#
+# First level: si-brochure-en.adoc — the root document source, declared
+# here as a source file.
+#
+# Second level: the 13 include:: targets of si-brochure-en.adoc declared
+# here as data sources:
+#   - 12 AsciiDoc source files (sections-en/*, sib-a4-en-body.adoc);
+#   - sib-a1-en-body.adoc — Annex 1, "Decisions of the CGPM and the CIPM" —
+#     is the Edoxen DecisionCollection: the edoxen model rendered to
+#     AsciiDoc text (edoxen model → Liquid text → ceradoc model).
+
+schema_version: "1"
+id: si-brochure-en-includes
+source_root: /tmp/bipm-src
+
+data_sources:
+  # --- first level
+  - {id: si-brochure-en, file: sources/si-brochure/3.01/si-brochure-en.adoc, kind: file:metanorma+adoc}
+
+  # --- second level: the includes of si-brochure-en.adoc, in include order
+  - {id: section-00-abstract, file: sources/si-brochure/3.01/sections-en/00-abstract.adoc, kind: file:metanorma+adoc}
+  - {id: section-00-preface, file: sources/si-brochure/3.01/sections-en/00-preface.adoc, kind: file:metanorma+adoc}
+  - {id: section-01-introduction, file: sources/si-brochure/3.01/sections-en/01-introduction.adoc, kind: file:metanorma+adoc}
+  - {id: section-02-system-of-units, file: sources/si-brochure/3.01/sections-en/02-system-of-units.adoc, kind: file:metanorma+adoc}
+  - {id: section-03-multiples, file: sources/si-brochure/3.01/sections-en/03-multiples.adoc, kind: file:metanorma+adoc}
+  - {id: section-04-non-si-units, file: sources/si-brochure/3.01/sections-en/04-non-si-units.adoc, kind: file:metanorma+adoc}
+  - {id: section-05-unit-symbols, file: sources/si-brochure/3.01/sections-en/05-unit-symbols.adoc, kind: file:metanorma+adoc}
+  - {id: section-99-bibliography, file: sources/si-brochure/3.01/sections-en/99-bibliography.adoc, kind: file:metanorma+adoc}
+  - {id: annex-1-en, root: sources/bipm-resolutions/resolutions, kind: edoxen:decision-collection@1}
+  - {id: section-a2-important-units, file: sources/si-brochure/3.01/sections-en/a2-important-units.adoc, kind: file:metanorma+adoc}
+  - {id: section-a3-photochemical, file: sources/si-brochure/3.01/sections-en/a3-photochemical.adoc, kind: file:metanorma+adoc}
+  - {id: sib-a4-en-body, file: sources/si-brochure/3.01/sib-a4-en-body.adoc, kind: file:metanorma+adoc}
+  - {id: section-a5-sigles, file: sources/si-brochure/3.01/sections-en/a5-sigles.adoc, kind: file:metanorma+adoc}
+
+  # --- the Liquid template that renders the edoxen model (Annex 1) to text
+  - {id: annex-1-en-template, file: annex-1-en-body.adoc.liquid, kind: file:liquid+adoc}

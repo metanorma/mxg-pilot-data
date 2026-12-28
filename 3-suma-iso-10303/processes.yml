@@ -1,0 +1,168 @@
+# SMOL workflow definition (processes.yml).
+#
+# Document level — the parts 41/42/43 are expanded from the part component
+# (components/part-pipeline.yml): schema clauses for parts 44–49 are
+# generated once and shared as dependency clauses; each part's document is
+# preprocessed, parsed, its schema clauses attached and compiled.
+#
+# Collection level — the Metanorma::Document::Collection pipeline over the
+# parts' Relaton records, their documents and compiled HTML: the collection
+# graph of the STEP Resource Library test collection, the SPA site bundle
+# and the complete-edition PDF, driven by the rendering configuration
+# (smol-views.yaml).
+
+include:
+  - components/part-pipeline.yml
+
+schema_version: "1"
+id: smol-processes
+
+models:
+  - {id: iso-10303-44-schema-collection, kind: express:collection@1}
+  - {id: iso-10303-44-schema-clauses, kind: file:metanorma+adoc}
+  - {id: iso-10303-45-schema-collection, kind: express:collection@1}
+  - {id: iso-10303-45-schema-clauses, kind: file:metanorma+adoc}
+  - {id: iso-10303-46-schema-collection, kind: express:collection@1}
+  - {id: iso-10303-46-schema-clauses, kind: file:metanorma+adoc}
+  - {id: iso-10303-47-schema-collection, kind: express:collection@1}
+  - {id: iso-10303-47-schema-clauses, kind: file:metanorma+adoc}
+  - {id: iso-10303-49-schema-collection, kind: express:collection@1}
+  - {id: iso-10303-49-schema-clauses, kind: file:metanorma+adoc}
+
+  - {id: smol-collection-graph, kind: metanorma:collection-graph@1}
+  - {id: smol-site, kind: metanorma:site-spa@1}
+  - {id: smol-site-static, kind: metanorma:site-static@1}
+  - {id: smol-edition, kind: file:metanorma+pdf}
+
+processes:
+  - id: iso-10303-44-collect-schemas
+    processor: expressir
+    method: collection
+    input:
+      manifest: iso-10303-44-schemas
+    output: iso-10303-44-schema-collection
+  - id: iso-10303-44-render-schema-clauses
+    processor: expressir
+    method: clauses
+    input:
+      collection: iso-10303-44-schema-collection
+    output: iso-10303-44-schema-clauses
+
+  - id: iso-10303-45-collect-schemas
+    processor: expressir
+    method: collection
+    input:
+      manifest: iso-10303-45-schemas
+    output: iso-10303-45-schema-collection
+  - id: iso-10303-45-render-schema-clauses
+    processor: expressir
+    method: clauses
+    input:
+      collection: iso-10303-45-schema-collection
+    output: iso-10303-45-schema-clauses
+
+  - id: iso-10303-46-collect-schemas
+    processor: expressir
+    method: collection
+    input:
+      manifest: iso-10303-46-schemas
+    output: iso-10303-46-schema-collection
+  - id: iso-10303-46-render-schema-clauses
+    processor: expressir
+    method: clauses
+    input:
+      collection: iso-10303-46-schema-collection
+    output: iso-10303-46-schema-clauses
+
+  - id: iso-10303-47-collect-schemas
+    processor: expressir
+    method: collection
+    input:
+      manifest: iso-10303-47-schemas
+    output: iso-10303-47-schema-collection
+  - id: iso-10303-47-render-schema-clauses
+    processor: expressir
+    method: clauses
+    input:
+      collection: iso-10303-47-schema-collection
+    output: iso-10303-47-schema-clauses
+
+  - id: iso-10303-49-collect-schemas
+    processor: expressir
+    method: collection
+    input:
+      manifest: iso-10303-49-schemas
+    output: iso-10303-49-schema-collection
+  - id: iso-10303-49-render-schema-clauses
+    processor: expressir
+    method: clauses
+    input:
+      collection: iso-10303-49-schema-collection
+    output: iso-10303-49-schema-clauses
+
+  - id: smol-build-collection-graph
+    processor: metanorma
+    method: collection-graph
+    input:
+      bibdata: smol-bibdata
+      parts: "$expansion.parts.bibdata"
+      documents: "$expansion.parts.documents"
+      configuration: smol-views
+    output: smol-collection-graph
+
+  - id: smol-render-site
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_spa
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+    output: smol-site
+
+  - id: smol-render-site-static
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_static
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+    output: smol-site-static
+
+  - id: smol-render-edition
+    processor: metanorma
+    method: collection-pdf
+    args:
+      output: complete_edition
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+      bibdata: smol-bibdata
+    output: smol-edition
+
+expansions:
+  - id: part-schemas
+    component: part-schema-clauses
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+  - id: parts
+    component: part
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+    bind:
+      schema_document_template: schema-document-template
+      dependency_clauses:
+        - "$expansion.part-schemas.clauses"
+        - iso-10303-44-schema-clauses
+        - iso-10303-45-schema-clauses
+        - iso-10303-46-schema-clauses
+        - iso-10303-47-schema-clauses
+        - iso-10303-49-schema-clauses
