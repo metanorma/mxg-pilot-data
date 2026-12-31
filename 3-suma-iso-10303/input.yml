@@ -17,10 +17,10 @@ data_sources:
   - {id: smol-bibdata, file: smol.bibdata.yaml, kind: relaton:bibdata@1}
   - {id: smol-views, file: smol-views.yaml, kind: file:yaml}
 
-  - {id: iso-10303-44-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-44/schemas.yaml, kind: express:schema-manifest@1}
-  - {id: iso-10303-45-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-45/schemas.yaml, kind: express:schema-manifest@1}
-  - {id: iso-10303-46-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-46/schemas.yaml, kind: express:schema-manifest@1}
-  - {id: iso-10303-47-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-47/schemas.yaml, kind: express:schema-manifest@1}
-  - {id: iso-10303-49-schemas, file: ~/src/mn/iso-10303/documents/iso-10303-49/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-44-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-44/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-45-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-45/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-46-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-46/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-47-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-47/schemas.yaml, kind: express:schema-manifest@1}
+  - {id: iso-10303-49-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-49/schemas.yaml, kind: express:schema-manifest@1}
 
   - {id: schema-document-template, file: templates/schema-document.adoc.liquid, kind: file:liquid+adoc}

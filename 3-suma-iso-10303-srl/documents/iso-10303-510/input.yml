@@ -1,7 +1,7 @@
 # iso-10303-510 — the part's input definition (SRL).
 schema_version: "1"
 id: iso-10303-510
-source_root: ~/src/mn/iso-10303/documents/iso-10303-510
+source_root: ~/src/wt/iso-10303-mn-main/documents/iso-10303-510
 
 data_sources:
   - {id: document, file: document.adoc, kind: file:metanorma+adoc}

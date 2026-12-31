@@ -83,7 +83,7 @@ components:
         input:
           collection: schema-collection
         args:
-          source_root: ~/src/mn/iso-10303/schemas
+          source_root: ~/src/wt/iso-10303-mn-main/schemas
         output: plain-schemas
       - id: render-schema-docs
         processor: expressir
