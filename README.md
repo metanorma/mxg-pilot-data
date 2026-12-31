@@ -35,8 +35,15 @@ none of these are tracked.
 
 Most cases read real source repositories outside this one, by the relative
 or absolute paths their `input.yml` declares: `~/src/mn/bipm-si-brochure`,
-`~/src/mn/iso-10303`, `~/src/mn/mn-samples-pdfa`,
+`~/src/wt/iso-10303-mn-main`, `~/src/mn/mn-samples-pdfa`,
 `~/src/pdf-association/spec-pdf-core`, the Edoxen decision data under
 `~/src/edoxen/bipm-resolutions`, and — for `6-iho-s4/`, whose section
 wrappers include the publication's section files — the IHO S-4 sources
 (metanorma/iho-s-4) at `~/src/wt/iho-s4-collection-graph`.
+
+The ISO 10303 corpus truth is `metanorma/iso-10303` branch `mn/main`.
+The `3-suma-iso-10303*` cases read their `source_root` paths from the
+`~/src/wt/iso-10303-mn-main` worktree (branch `feat/mxg-stack-mn-main`,
+`origin/mn/main` plus the trailing-newline fix `196376eec1`). `main` is
+the Bitbucket mirror and diverges by policy: it is not used and is never
+merged. The stale `~/src/mn/iso-10303` checkout is not a build source.
