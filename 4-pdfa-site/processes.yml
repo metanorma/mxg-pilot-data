@@ -1,0 +1,152 @@
+# PDFA workflow definition (processes.yml).
+#
+# Document level — both repositories' document sets are expanded from one
+# `document` component (components/document-pipeline.yml) over the two
+# nested descriptors (pdfa-documents, pdf-reference): the member binding
+# takes every document source of the port's kind (file:metanorma+adoc) from
+# each descriptor — the descriptor decides the documents, nothing is
+# restated per repository. Each member's documents are parsed into ceradoc
+# document models and compiled as one compiled HTML document set.
+#
+# Collection level — the document-collection pipeline
+# (Metanorma::Document::Collection) over the documents' parsed sets and
+# compiled HTML: the flat collection graph (document nodes only — no parts,
+# no editions), the SPA site bundle, the static site and the
+# single-publication PDF, driven by the rendering configuration
+# (pdfa-views.yaml). The navigation priority and groupings are the
+# structured `nav` argument of metanorma.collection-site (the artifact
+# specification is an argument of the method, not a property of the
+# sources); groups render in priority order and each document appears once,
+# in the highest-priority group that selects it.
+#
+# Deferred (not expressible in the current grammar): the `bibitem-fetch`
+# and `asset-collect` transforms — the rendering configuration's
+# `transforms:` grammar expects declarative TransformDefinition files and a
+# registered operator, and neither transform has one; asset collection is
+# partly expressible as root data sources + files.write, but the site
+# serializers already emit the referenced assets from the payload roots.
+
+include:
+  - components/document-pipeline.yml
+
+schema_version: "1"
+id: pdfa-processes
+
+models:
+  - {id: pdfa-collection-graph, kind: metanorma:collection-graph@1}
+  - {id: pdfa-site, kind: metanorma:site-spa@1}
+  - {id: pdfa-site-static, kind: metanorma:site-static@1}
+  - {id: pdfa-pdf, kind: file:metanorma+pdf}
+
+processes:
+  - id: pdfa-build-collection-graph
+    processor: metanorma
+    method: collection-graph
+    input:
+      bibdata: pdfa-bibdata
+      documents: "$expansion.documents.documents"
+      configuration: pdfa-views
+    output: pdfa-collection-graph
+
+  - id: pdfa-render-site
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_spa
+      nav:
+        groups:
+          - name: PDF Reference
+            priority: 10
+            documents:
+              - pdf-reference/pdf-reference
+              - pdf-reference/pdf-standard-iso
+          - name: Specifications
+            priority: 20
+            where:
+              doctype: specification
+            order:
+              by: docnumber
+          - name: Application notes
+            priority: 30
+            where:
+              doctype: application-note
+            order:
+              by: docnumber
+          - name: Best-practice guides
+            priority: 40
+            where:
+              doctype: best-practice-guide
+            order:
+              by: docnumber
+          - name: Technical notes
+            priority: 50
+            where:
+              doctype: technical-note
+            order:
+              by: docnumber
+    input:
+      graph: pdfa-collection-graph
+      configuration: pdfa-views
+      html: "$expansion.documents.html"
+    output: pdfa-site
+
+  - id: pdfa-render-site-static
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_static
+      nav:
+        groups:
+          - name: PDF Reference
+            priority: 10
+            documents:
+              - pdf-reference/pdf-reference
+              - pdf-reference/pdf-standard-iso
+          - name: Specifications
+            priority: 20
+            where:
+              doctype: specification
+            order:
+              by: docnumber
+          - name: Application notes
+            priority: 30
+            where:
+              doctype: application-note
+            order:
+              by: docnumber
+          - name: Best-practice guides
+            priority: 40
+            where:
+              doctype: best-practice-guide
+            order:
+              by: docnumber
+          - name: Technical notes
+            priority: 50
+            where:
+              doctype: technical-note
+            order:
+              by: docnumber
+    input:
+      graph: pdfa-collection-graph
+      configuration: pdfa-views
+      html: "$expansion.documents.html"
+    output: pdfa-site-static
+
+  - id: pdfa-render-pdf
+    processor: metanorma
+    method: collection-pdf
+    args:
+      output: pdf
+    input:
+      graph: pdfa-collection-graph
+      configuration: pdfa-views
+      html: "$expansion.documents.html"
+      bibdata: pdfa-bibdata
+    output: pdfa-pdf
+
+expansions:
+  - id: documents
+    component: document
+    members:
+      - pdfa-documents
+      - pdf-reference

@@ -1,0 +1,40 @@
+# PDFA output definition (output.yml): the three deliverables.
+#
+#   pdfa-site        — the SPA site bundle (left navigation grouped by the
+#                      nav argument, in-document contents on the right,
+#                      every cross-document anchor routed) written to _site/
+#   pdfa-site-static — the same routes as pre-rendered self-contained HTML
+#                      pages, written to _site-static/
+#   pdfa-pdf         — the single-publication PDF, written to build/pdf/
+#
+# Both site outputs share the same view (site-pages) and path template — the
+# same routes from one site model — with separate destinations because both
+# emit index.html at the root.
+
+schema_version: "1"
+id: pdfa-output
+
+outputs:
+  - id: pdfa-site
+    processor: files
+    method: write
+    input:
+      model: pdfa-site
+    args:
+      destination: _site
+
+  - id: pdfa-site-static
+    processor: files
+    method: write
+    input:
+      model: pdfa-site-static
+    args:
+      destination: _site-static
+
+  - id: pdfa-pdf
+    processor: files
+    method: write
+    input:
+      model: pdfa-pdf
+    args:
+      destination: build/pdf

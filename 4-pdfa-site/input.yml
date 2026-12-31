@@ -1,11 +1,21 @@
 # Case 4: PDFA site — the input definition.
 #
 # Each source repository owns its document list in its own input.yml;
-# the documents declare their own type, schema and metadata in their headers.
+# the documents declare their own type, schema and metadata in their
+# headers. The collection is flat: the two repositories' documents are
+# peers (no parts, no editions). `aliases: [ISO 32000-2]` names the PDF
+# Reference document (the namesake child `pdf-reference/pdf-reference` of
+# the pdf-reference descriptor; a descriptor's aliases cascade to its
+# namesake child only) — the designation other documents cite.
+#
+# The rendering configuration (pdfa-views.yaml) declares the collection's
+# views, layouts, profiles, outputs and site settings.
 
 schema_version: "1"
 id: pdfa
 
 data_sources:
-  - {id: pdfa-documents, file: sources/mn-samples-pdfa/input.yml, kind: metanorma:collection@1, attributes: {role: members}}
-  - {id: pdf-reference, file: sources/spec-pdf-core/sources/pdf-reference/input.yml, kind: metanorma:collection@1, attributes: {role: spine}, aliases: [ISO 32000-2]}
+  - {id: pdfa-bibdata, file: pdfa.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: pdfa-documents, file: sources/mn-samples-pdfa/input.yml, kind: metanorma:collection@1}
+  - {id: pdf-reference, file: sources/spec-pdf-core/sources/pdf-reference/input.yml, kind: metanorma:collection@1, aliases: [ISO 32000-2]}
+  - {id: pdfa-views, file: pdfa-views.yaml, kind: file:yaml}

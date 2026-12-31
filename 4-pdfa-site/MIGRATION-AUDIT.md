@@ -276,3 +276,29 @@ production output shows the same routes, the same anchors, and the same
 tables/figures/forewords per document. The design decision to settle first is
 1 + 4: whether MXG adopts a flat `document` kind with nav-as-args, since both
 conflict with the S-4 spine as implemented.
+
+## Filed
+
+The repository is `metanorma/mxg` (public, initial commit 2026-12-28, code
+identical to this workspace's `lib/`, `processors.yml`, `README.md`,
+`SPEC.md`; the sample directories are not in it — #11). Tracking issue:
+**metanorma/mxg#12** (PDFA acceptance case), with
+
+| item | issue |
+|---|---|
+| 1 flat collections (optional `parts`, `document` kind) | metanorma/mxg#1 |
+| clause nodes for term definitions / number = first word (B4) | metanorma/mxg#2 |
+| 2 whole-document payloads (B3) | metanorma/mxg#3 |
+| 4 nav as structured args (B5) | metanorma/mxg#4 |
+| 3 aliases into identity (B6) | metanorma/mxg#5 |
+| 5 flavors and profiles from the configuration (B7, B8) | metanorma/mxg#6 |
+| 6 compile originals for in-tree includes + fidelity gate (C1) | metanorma/mxg#7 (blocked by ceradoc/ceradoc-ruby#727) |
+| 7 edition envelope through the model, per-document PDFs (B9) | metanorma/mxg#8 |
+| 8 specs and CI | metanorma/mxg#9 |
+| code quality (E) | metanorma/mxg#10 |
+| samples not in the repository | metanorma/mxg#11 |
+
+Dependencies outside mxg: ceradoc/ceradoc-ruby#727 (round-trip loss),
+metanorma/metanorma#2062 (`collection plan` crash),
+metanorma/metanorma-cli#580 (`metanorma collection` routing, needed by the
+PDFA `site.yml` on `main`).

@@ -6,6 +6,11 @@
 # kind + view + layout + profile + destination. The stage names the
 # collection and edition the graph is scoped to.
 #
+# The site-pages view selects the section/annex leaf entries: each leaf's
+# page payload is the fragment of that node inside the leaf document's model
+# tree (the section clause of the loose-leaf booklet), rendered natively —
+# no sectionsplit / rendered-HTML slicing.
+#
 # Outputs:
 #   site_spa         — the SPA site bundle: left navigation S-4 > Parts >
 #                      Sections, in-document contents on the right, all

@@ -1,0 +1,28 @@
+# PDFA — the collection's bibliographic record (Relaton model,
+# relaton:bibdata@1): the publication identity of the PDF Association
+# documentation collection. The collection is flat: its documents are peers
+# (the two repositories' nested descriptors in input.yml); this record
+# supplies the publication node and the single-publication PDF's bibdata.
+
+title:
+  - language: en
+    type: title-main
+    content: PDF Association Documents
+type: collection
+docidentifier:
+  - type: pdfa
+    primary: true
+    content: PDF Association Documents
+edition:
+  content: current
+language:
+  - en
+copyright:
+  - owner:
+      organization:
+        name:
+          - language: en
+            content: PDF Association
+        abbreviation:
+          content: PDFA
+    from: "2026"

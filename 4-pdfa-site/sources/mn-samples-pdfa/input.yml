@@ -1,8 +1,15 @@
 # PDF Association Documents — input definition (mn-samples-pdfa).
 # Documents declare their own type, schema and metadata in their headers.
+#
+# source_root is the local checkout of the repository (the mxg runner has
+# no --source-root override; the checkout path is supplied here, never in
+# the committed config contract). bpg-vdp-designer is deliberately
+# unpublished (images only; not in the repository's manifest) and is not
+# listed.
 
 schema_version: "1"
 id: pdfa-documents
+source_root: ~/src/mn/mn-samples-pdfa
 
 data_sources:
   - {id: an-hdr-faq, file: sources/an-hdr-faq/document.adoc, kind: file:metanorma+adoc}
@@ -16,4 +23,3 @@ data_sources:
   - {id: spec-pdf-declarations, file: sources/spec-pdf-declarations/document.adoc, kind: file:metanorma+adoc}
   - {id: spec-wtpdf, file: sources/spec-wtpdf/document.adoc, kind: file:metanorma+adoc}
   - {id: tn-0010, file: sources/tn-0010/document.adoc, kind: file:metanorma+adoc}
-  - {id: bpg-vdp-designer, file: sources/bpg-vdp-designer/document.adoc, kind: file:metanorma+adoc}

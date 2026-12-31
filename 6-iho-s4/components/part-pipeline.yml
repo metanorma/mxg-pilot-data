@@ -41,6 +41,11 @@ components:
         method: compile-documents
         args:
           validate: false
+          # The part documents include the section sources by relative path
+          # from the IHO S-4 checkout (~/src/wt/iho-s4-collection-graph):
+          # the compile's include jail is the common source ancestor so the
+          # originals compile as they are.
+          base_dir: ../../..
         input:
           documents: parsed-documents
         output: part-html
