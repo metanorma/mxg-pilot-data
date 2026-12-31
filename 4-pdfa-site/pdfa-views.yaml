@@ -6,12 +6,12 @@
 # The collection is flat: the documents from both repositories are peers
 # linked by ordinary cross-document citations. Views select graph entries by
 # kind; the flat collection graph carries `document` nodes, so `site-pages`
-# selects the documents, and `document-pages` (publication + documents)
-# supplies the whole-publication PDF entries. Layouts map view entries to
-# output envelopes without splitting content
-# (`{ancestor_path}/{slug}.html` per route, one single-publication `{root}.pdf`).
-# Profiles resolve through the profile resolver's taste-package source — the
-# PDFA taste data owned by the metanorma-pdfa gem (`data/pdfa/`).
+# selects the documents (the other views are kept for the spine-shaped
+# production configuration). Layouts map view entries to output envelopes
+# without splitting content (`{ancestor_path}/{slug}.html` per route, one
+# single-publication `{root}.pdf`). Profiles resolve through the profile
+# resolver's taste-package source — the PDFA taste data owned by the
+# metanorma-pdfa gem (`data/pdfa/`).
 #
 # Outputs:
 #   site_spa    — the SPA site bundle written to _site/
@@ -126,11 +126,7 @@ outputs:
 
   - name: pdf
     kind: pdf
-    # The whole-publication PDF is one route, not per-site-route entries:
-    # it is emitted from the document-pages view (publication + documents)
-    # so the parity harness compares the two site outputs on site-pages and
-    # audits the PDF's entries against the site entries.
-    view: document-pages
+    view: site-pages
     layout: whole-publication
     profile: pdfa-pdf
     destination: build/pdf
