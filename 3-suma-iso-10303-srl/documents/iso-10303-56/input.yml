@@ -1,0 +1,9 @@
+# iso-10303-56 — the part's input definition (SRL).
+schema_version: "1"
+id: iso-10303-56
+source_root: ~/src/mn/iso-10303/documents/iso-10303-56
+
+data_sources:
+  - {id: document, file: document.adoc, kind: file:metanorma+adoc}
+  - {id: schemas, file: schemas.yaml, kind: express:schema-manifest@1, attach_to: _schemas}
+  - {id: bibdata, file: iso-10303-56.bibdata.yaml, kind: relaton:bibdata@1}

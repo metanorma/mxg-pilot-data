@@ -4,7 +4,9 @@
 #
 # Each part is one document, so the part nodes carry the payloads: the
 # `documents` view selects the parts (and any section or annex), the
-# `site-pages` view the publication, its parts and sections.
+# `site-pages` view the publication, its parts and the clause/schema pages
+# of each part document (its top-level clauses — the EXPRESS schemas —
+# rendered as fragments of the part's model tree).
 #
 # Outputs:
 #   site_spa         — the SPA site bundle (left navigation collection >
@@ -37,12 +39,16 @@ views:
 
   - name: site-pages
     description: >-
-      Routable site entries: the publication, its parts and sections.
+      Routable site entries: the publication, its parts, and the
+      clause/schema pages of the part documents — the top-level clauses of
+      each part document (the EXPRESS schema clauses, depth 3), rendered as
+      fragments of the part's model tree.
     query:
       predicates:
         - field: kind
           operator: in
-          values: [publication, part, section, annex]
+          values: [publication, part, section, annex, clause]
+      depth: 3
 
 layouts:
   - name: complete-edition-envelopes

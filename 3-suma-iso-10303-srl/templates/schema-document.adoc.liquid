@@ -1,0 +1,13 @@
+= {{ schema_id }}
+:bare: true
+:mn-document-class: iso
+:mn-output-extensions: xml,html
+
+[[{{ schema.id }}]]
+[%unnumbered,type=express]
+== {{ schema.id }} [[{{ schema.id }}_funds]]{% for anchor in anchors %}[[{{ anchor }}]]{% endfor %}
+
+[source%unnumbered,subs="+macros"]
+------------
+{% for line in listing.lines %}{% for segment in line.segments %}{% if segment.link %}{% if segment.link.same_document %}<<{{ segment.link.anchor }},{{ segment.text }}>>{% else %}link:{{ segment.link.href }}[{{ segment.text }}]{% endif %}{% else %}{{ segment.text }}{% endif %}{% endfor %}
+{% endfor %}------------

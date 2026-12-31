@@ -1,0 +1,32 @@
+# iso-10303-107 — the part's bibliographic record (Relaton model, relaton:bibdata@1).
+---
+title:
+- language: en
+  type: title-main
+  content: 'Automation systems and integration -- Product data representation and
+    exchange -- Integrated application resource: Finite element analysis definition
+    relationships'
+- language: fr
+  type: title-main
+  content: 'Systèmes d''automatisation et intégration -- Représentation et échange
+    de données de produits -- Ressources d''application intégrées: Rapports entre
+    les définitions d''analyses des éléments finis'
+type: collection
+docidentifier:
+- type: iso
+  primary: true
+  content: 10303-107
+edition:
+  content: '2'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Standards Organization
+      abbreviation:
+        content: ISO
+  from: '2019'

@@ -1,0 +1,24 @@
+# SMOL all parts — the STEP Resource Library test collection, ISO 10303
+# Parts 41–47, 49, 50, 51 (collection-smol-all.yml): ten part documents,
+# each its own descriptor with its Relaton record, document and EXPRESS
+# schema manifest, rendered through the document-collection pipeline.
+
+schema_version: "1"
+id: smol-all
+
+data_sources:
+  - {id: iso-10303-41, file: documents/iso-10303-41/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-42, file: documents/iso-10303-42/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-43, file: documents/iso-10303-43/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-44, file: documents/iso-10303-44/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-45, file: documents/iso-10303-45/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-46, file: documents/iso-10303-46/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-47, file: documents/iso-10303-47/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-49, file: documents/iso-10303-49/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-50, file: documents/iso-10303-50/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-51, file: documents/iso-10303-51/input.yml, kind: metanorma:collection@1}
+
+  - {id: smol-bibdata, file: smol.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: smol-views, file: smol-views.yaml, kind: file:yaml}
+
+  - {id: schema-document-template, file: templates/schema-document.adoc.liquid, kind: file:liquid+adoc}

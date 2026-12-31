@@ -1,0 +1,93 @@
+# SMOL all parts workflow definition: ten part documents expanded from the
+# part component (components/part-pipeline.yml) and the collection-level
+# Metanorma document-collection pipeline (graph, SPA site, static site,
+# complete-edition PDF).
+
+include:
+  - components/part-pipeline.yml
+
+schema_version: "1"
+id: smol-all-processes
+
+models:
+  - {id: smol-collection-graph, kind: metanorma:collection-graph@1}
+  - {id: smol-site, kind: metanorma:site-spa@1}
+  - {id: smol-site-static, kind: metanorma:site-static@1}
+  - {id: smol-edition, kind: file:metanorma+pdf}
+
+processes:
+  - id: smol-build-collection-graph
+    processor: metanorma
+    method: collection-graph
+    input:
+      bibdata: smol-bibdata
+      parts: "$expansion.parts.bibdata"
+      documents: "$expansion.parts.documents"
+      configuration: smol-views
+    output: smol-collection-graph
+
+  - id: smol-render-site
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_spa
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+    output: smol-site
+
+  - id: smol-render-site-static
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_static
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+    output: smol-site-static
+
+  - id: smol-render-edition
+    processor: metanorma
+    method: collection-pdf
+    args:
+      output: complete_edition
+    input:
+      graph: smol-collection-graph
+      configuration: smol-views
+      html: "$expansion.parts.html"
+      bibdata: smol-bibdata
+    output: smol-edition
+
+expansions:
+  - id: part-schemas
+    component: part-schema-clauses
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+      - iso-10303-44
+      - iso-10303-45
+      - iso-10303-46
+      - iso-10303-47
+      - iso-10303-49
+      - iso-10303-50
+      - iso-10303-51
+  - id: parts
+    component: part
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+      - iso-10303-44
+      - iso-10303-45
+      - iso-10303-46
+      - iso-10303-47
+      - iso-10303-49
+      - iso-10303-50
+      - iso-10303-51
+    bind:
+      schema_document_template: schema-document-template
+      dependency_clauses:
+        - "$expansion.part-schemas.clauses"
