@@ -108,6 +108,9 @@ processes:
       parts: "$expansion.parts.bibdata"
       documents: "$expansion.parts.documents"
       configuration: smol-views
+      schema_sets:
+        - "$expansion.schema-sets.schema_html"
+        - "$expansion.schema-sets.plain_schemas"
     output: smol-collection-graph
 
   - id: smol-render-site
@@ -119,6 +122,9 @@ processes:
       graph: smol-collection-graph
       configuration: smol-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.schema-sets.schema_html"
+        - "$expansion.schema-sets.plain_schemas"
     output: smol-site
 
   - id: smol-render-site-static
@@ -130,6 +136,9 @@ processes:
       graph: smol-collection-graph
       configuration: smol-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.schema-sets.schema_html"
+        - "$expansion.schema-sets.plain_schemas"
     output: smol-site-static
 
   - id: smol-render-edition
@@ -151,6 +160,16 @@ expansions:
       - iso-10303-41
       - iso-10303-42
       - iso-10303-43
+  - id: schema-sets
+    component: schema-set
+    members:
+      - iso-10303-44-schema-set
+      - iso-10303-45-schema-set
+      - iso-10303-46-schema-set
+      - iso-10303-47-schema-set
+      - iso-10303-49-schema-set
+    bind:
+      schema_document_template: schema-document-template
   - id: parts
     component: part
     members:

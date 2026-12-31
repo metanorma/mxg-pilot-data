@@ -24,6 +24,9 @@ processes:
       parts: "$expansion.parts.bibdata"
       documents: "$expansion.parts.documents"
       configuration: srl-views
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: srl-collection-graph
 
   - id: srl-render-site
@@ -35,6 +38,9 @@ processes:
       graph: srl-collection-graph
       configuration: srl-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: srl-site
 
   - id: srl-render-site-static
@@ -46,6 +52,9 @@ processes:
       graph: srl-collection-graph
       configuration: srl-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: srl-site-static
 
   - id: srl-render-edition

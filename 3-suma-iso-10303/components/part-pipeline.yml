@@ -130,3 +130,54 @@ components:
         args:
           validate: false
         output: part-html
+
+  # schema-set — one schema set (the SMOL sample's schema sets 44–49): the
+  # EXPRESS schema manifest rendered as schema documents and exported as
+  # plain schemas, consumed by the collection graph and site as schema-set
+  # nodes and schema_docs/ + plain_schemas/ attachments (#91).
+  - id: schema-set
+    inputs:
+      schemas:
+        kind: express:schema-manifest@1
+        description: the schema set's EXPRESS schema manifest
+      schema_document_template:
+        kind: file:liquid+adoc
+        description: the schema document Liquid template
+    outputs:
+      schema_html: schema-docs-html
+      plain_schemas: plain-schemas
+    models:
+      - {id: schema-collection, kind: express:collection@1}
+      - {id: plain-schemas, kind: express:plain-schema-set@1}
+      - {id: schema-docs-adoc, kind: metanorma:document-set@1}
+      - {id: schema-docs-html, kind: metanorma:html-set@1}
+    processes:
+      - id: collect-schemas
+        processor: expressir
+        method: collection
+        input:
+          manifest: $in.schemas
+        output: schema-collection
+      - id: export-plain-schemas
+        processor: expressir
+        method: export
+        input:
+          collection: schema-collection
+        args:
+          source_root: ~/src/wt/iso-10303-mn-main/schemas
+        output: plain-schemas
+      - id: render-schema-docs
+        processor: expressir
+        method: schema-documents
+        input:
+          collection: schema-collection
+          template: $in.schema_document_template
+        output: schema-docs-adoc
+      - id: compile-schema-docs
+        processor: metanorma
+        method: compile-documents
+        input:
+          documents: schema-docs-adoc
+        args:
+          validate: false
+        output: schema-docs-html

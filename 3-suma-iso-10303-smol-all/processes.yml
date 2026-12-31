@@ -24,6 +24,9 @@ processes:
       parts: "$expansion.parts.bibdata"
       documents: "$expansion.parts.documents"
       configuration: smol-views
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: smol-collection-graph
 
   - id: smol-render-site
@@ -35,6 +38,9 @@ processes:
       graph: smol-collection-graph
       configuration: smol-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: smol-site
 
   - id: smol-render-site-static
@@ -46,6 +52,9 @@ processes:
       graph: smol-collection-graph
       configuration: smol-views
       html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
     output: smol-site-static
 
   - id: smol-render-edition

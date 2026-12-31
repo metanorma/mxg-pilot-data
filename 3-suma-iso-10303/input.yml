@@ -23,4 +23,10 @@ data_sources:
   - {id: iso-10303-47-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-47/schemas.yaml, kind: express:schema-manifest@1}
   - {id: iso-10303-49-schemas, file: ~/src/wt/iso-10303-mn-main/documents/iso-10303-49/schemas.yaml, kind: express:schema-manifest@1}
 
+  - {id: iso-10303-44-schema-set, file: documents/iso-10303-44-schema-set/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-45-schema-set, file: documents/iso-10303-45-schema-set/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-46-schema-set, file: documents/iso-10303-46-schema-set/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-47-schema-set, file: documents/iso-10303-47-schema-set/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-49-schema-set, file: documents/iso-10303-49-schema-set/input.yml, kind: metanorma:collection@1}
+
   - {id: schema-document-template, file: templates/schema-document.adoc.liquid, kind: file:liquid+adoc}
