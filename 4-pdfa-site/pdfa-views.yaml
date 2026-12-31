@@ -131,6 +131,70 @@ outputs:
     profile: pdfa-pdf
     destination: build/pdf
 
+# The projection-language declarations (#13/#15): the same site and
+# single-publication PDF expressed as typed projection definitions
+# (select → compose → present → emit + fidelity). Additive: the
+# views/layouts/outputs above still drive the metanorma Pipeline; these
+# definitions evaluate against the collection graph in the build's projection
+# stage.
+projections:
+  - name: pdfa-site-pages
+    description: >-
+      The PDFA site (SPA + static) from one set of entries: the publication
+      and every flat-collection document.
+    select:
+      predicates:
+        - field: kind
+          operator: in
+          values: [publication, edition, part, section, annex, document]
+    compose:
+      order: spine
+      context: true
+    present:
+      - {kind: site-spa, profile: pdfa-site}
+      - {kind: site-static, profile: pdfa-site}
+    emit:
+      - kind: site-spa
+        layout: one-entry-per-route
+        destination: _site
+        profile: pdfa-site
+        path_template: "{ancestor_path}/{slug}.html"
+      - kind: site-static
+        layout: one-entry-per-file
+        destination: _site-static
+        profile: pdfa-site
+        path_template: "{ancestor_path}/{slug}.html"
+    fidelity:
+      preserves: [ids, addresses, anchors, links, titles, variants, semantics]
+      allows: [route-splitting, context-duplication]
+      description: every emission preserves the selected entries
+
+  - name: pdfa-publication
+    description: >-
+      The single-publication PDF: the whole flat-collection publication
+      composed as one route grouped by the root entry.
+    select:
+      predicates:
+        - field: kind
+          operator: in
+          values: [publication, edition, part, section, annex, document]
+    compose:
+      order: spine
+      context: true
+    present:
+      - {kind: pdf, profile: pdfa-pdf}
+    emit:
+      - kind: pdf
+        layout: single-publication
+        group_by: root
+        destination: build/pdf
+        profile: pdfa-pdf
+        path_template: "{group_slug}.pdf"
+    fidelity:
+      preserves: [ids, addresses, anchors, links, titles, variants, semantics]
+      allows: [context-duplication]
+      description: the composed publication preserves the document entries
+
 site:
   base_url: https://pdfa.org/
   routing_policy:
