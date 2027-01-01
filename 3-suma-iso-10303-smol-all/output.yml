@@ -1,0 +1,34 @@
+# SMOL output definition (output.yml): the deliverables.
+#
+#   smol-site    — the SPA site bundle of the STEP Resource Library test
+#                  collection (parts 41–43), written to _site/
+#   smol-edition — the single publication PDF of the complete edition,
+#                  written as smol-complete-edition.pdf
+
+schema_version: "1"
+id: smol-output
+
+outputs:
+  - id: smol-site
+    processor: files
+    method: write
+    input:
+      model: smol-site
+    args:
+      destination: _site
+
+  - id: smol-site-static
+    processor: files
+    method: write
+    input:
+      model: smol-site-static
+    args:
+      destination: _site-static
+
+  - id: smol-edition
+    processor: files
+    method: write
+    input:
+      model: smol-edition
+    args:
+      destination: .

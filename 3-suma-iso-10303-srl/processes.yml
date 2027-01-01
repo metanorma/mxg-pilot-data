@@ -1,0 +1,168 @@
+# SRL workflow definition: 43 part documents expanded from the part
+# component (components/part-pipeline.yml) and the collection-level
+# Metanorma document-collection pipeline (graph, SPA site, static site,
+# complete-edition PDF).
+
+include:
+  - components/part-pipeline.yml
+
+schema_version: "1"
+id: srl-processes
+
+models:
+  - {id: srl-collection-graph, kind: metanorma:collection-graph@1}
+  - {id: srl-site, kind: metanorma:site-spa@1}
+  - {id: srl-site-static, kind: metanorma:site-static@1}
+  - {id: srl-edition, kind: file:metanorma+pdf}
+
+processes:
+  - id: srl-build-collection-graph
+    processor: metanorma
+    method: collection-graph
+    input:
+      bibdata: srl-bibdata
+      parts: "$expansion.parts.bibdata"
+      documents: "$expansion.parts.documents"
+      configuration: srl-views
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
+    output: srl-collection-graph
+
+  - id: srl-render-site
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_spa
+    input:
+      graph: srl-collection-graph
+      configuration: srl-views
+      html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
+    output: srl-site
+
+  - id: srl-render-site-static
+    processor: metanorma
+    method: collection-site
+    args:
+      output: site_static
+    input:
+      graph: srl-collection-graph
+      configuration: srl-views
+      html: "$expansion.parts.html"
+      schema_sets:
+        - "$expansion.parts.schema_html"
+        - "$expansion.parts.plain_schemas"
+    output: srl-site-static
+
+  - id: srl-render-edition
+    processor: metanorma
+    method: collection-pdf
+    args:
+      output: complete_edition
+    input:
+      graph: srl-collection-graph
+      configuration: srl-views
+      html: "$expansion.parts.html"
+      bibdata: srl-bibdata
+    output: srl-edition
+
+expansions:
+  - id: part-schemas
+    component: part-schema-clauses
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+      - iso-10303-44
+      - iso-10303-45
+      - iso-10303-46
+      - iso-10303-47
+      - iso-10303-49
+      - iso-10303-50
+      - iso-10303-51
+      - iso-10303-52
+      - iso-10303-53
+      - iso-10303-54
+      - iso-10303-55
+      - iso-10303-56
+      - iso-10303-57
+      - iso-10303-58
+      - iso-10303-59
+      - iso-10303-61
+      - iso-10303-62
+      - iso-10303-101
+      - iso-10303-104
+      - iso-10303-105
+      - iso-10303-107
+      - iso-10303-108
+      - iso-10303-109
+      - iso-10303-110
+      - iso-10303-111
+      - iso-10303-112
+      - iso-10303-113
+      - iso-10303-501
+      - iso-10303-502
+      - iso-10303-503
+      - iso-10303-504
+      - iso-10303-505
+      - iso-10303-506
+      - iso-10303-507
+      - iso-10303-510
+      - iso-10303-517
+      - iso-10303-518
+      - iso-10303-520
+      - iso-10303-523
+      - iso-13584-20
+  - id: parts
+    component: part
+    members:
+      - iso-10303-41
+      - iso-10303-42
+      - iso-10303-43
+      - iso-10303-44
+      - iso-10303-45
+      - iso-10303-46
+      - iso-10303-47
+      - iso-10303-49
+      - iso-10303-50
+      - iso-10303-51
+      - iso-10303-52
+      - iso-10303-53
+      - iso-10303-54
+      - iso-10303-55
+      - iso-10303-56
+      - iso-10303-57
+      - iso-10303-58
+      - iso-10303-59
+      - iso-10303-61
+      - iso-10303-62
+      - iso-10303-101
+      - iso-10303-104
+      - iso-10303-105
+      - iso-10303-107
+      - iso-10303-108
+      - iso-10303-109
+      - iso-10303-110
+      - iso-10303-111
+      - iso-10303-112
+      - iso-10303-113
+      - iso-10303-501
+      - iso-10303-502
+      - iso-10303-503
+      - iso-10303-504
+      - iso-10303-505
+      - iso-10303-506
+      - iso-10303-507
+      - iso-10303-510
+      - iso-10303-517
+      - iso-10303-518
+      - iso-10303-520
+      - iso-10303-523
+      - iso-13584-20
+    bind:
+      schema_document_template: schema-document-template
+      dependency_clauses:
+        - "$expansion.part-schemas.clauses"

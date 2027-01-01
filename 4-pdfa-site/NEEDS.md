@@ -155,3 +155,37 @@ capability — or supersede it.
 Also pending on the PDFA side: whether `pdfa` stays a taste (data-only package
 in `metanorma-pdfa/data/pdfa/`, base flavour `ribose`) or is promoted to a full
 flavor to support this output.
+
+## Status (2026-12-28) — the case configuration
+
+The next-graph grammar (`input.yml`, `processes.yml`, `output.yml`) is in
+place, following the S-4/SMOL collection pipeline:
+
+- `input.yml` — the collection's Relaton record `pdfa-bibdata`
+  (`pdfa.bibdata.yaml`; the whole-publication PDF envelope requires one and
+  it yields the `publication` node), the two nested descriptors (no `role:`
+  attributes; the `pdf-reference` descriptor's `aliases: [ISO 32000-2]`
+  cascades to its namesake child document only) and the rendering
+  configuration `pdfa-views.yaml`. The nested descriptors carry
+  `source_root:` for the local checkouts; `bpg-vdp-designer` is not listed.
+- `components/document-pipeline.yml` + `processes.yml` — one `document`
+  component expanded over `pdfa-documents` and `pdf-reference`: each
+  repository's `file:metanorma+adoc` sources are parsed
+  (`ceradoc.parse-documents`) and compiled (`metanorma.compile-documents`);
+  `metanorma.collection-graph` (flat: no parts) →
+  `metanorma.collection-site` × 2 (SPA, static) with the structured `nav`
+  argument (the five DESIGN groups) → `metanorma.collection-pdf`.
+- `pdfa-views.yaml` — the `views` (`site-pages`, `document-pages`,
+  `spine-sections`), `layouts` (`site-routes`, `site-static-files`,
+  `whole-publication`), `profiles` (`pdfa-site`, `pdfa-theme`, `pdfa-pdf`
+  through `metanorma-taste`), `outputs` (`site_spa` → `_site`,
+  `site_static` → `_site-static`, `pdf` → `build/pdf`), `site` settings
+  and `strict: true`.
+- `output.yml` — the three deliverables via `files.write`.
+
+Deferred: the `bibitem-fetch` and `asset-collect` transforms (design draft;
+the rendering configuration's `transforms:` grammar has no operator for
+either, and the site serializers emit the referenced assets from the payload
+roots). The PDFA taste/flavor gems (`metanorma-pdfa`, `metanorma-ribose`)
+and the plugin gems are still absent from the root `Gemfile` (mxg#6): the
+configuration resolves once they are in the bundle.

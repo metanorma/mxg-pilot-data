@@ -1,0 +1,15 @@
+# iso-10303-43 — the part's input definition (SMOL).
+#
+# The document declares its own type, schema and metadata in its header.
+# The schemas.yaml EXPRESS manifest is an express:schema-manifest@1 source
+# attached at the _schemas anchor; the part's bibliographic record is the
+# Relaton model data source iso-10303-43.bibdata.yaml.
+
+schema_version: "1"
+id: iso-10303-43
+source_root: ~/src/wt/iso-10303-mn-main/documents/iso-10303-43
+
+data_sources:
+  - {id: document, file: document.adoc, kind: file:metanorma+adoc}
+  - {id: schemas, file: schemas.yaml, kind: express:schema-manifest@1, attach_to: _schemas}
+  - {id: bibdata, file: iso-10303-43.bibdata.yaml, kind: relaton:bibdata@1}

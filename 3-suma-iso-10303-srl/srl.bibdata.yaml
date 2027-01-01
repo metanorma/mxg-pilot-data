@@ -1,0 +1,36 @@
+# SRL — the collection's bibliographic record (Relaton model, relaton:bibdata@1).
+title:
+- language: en
+  type: title-intro
+  content: Automation systems and integration -- Product data representation and exchange
+- language: fr
+  type: title-intro
+  content: Systèmes d'automatisation et intégration -- Représentation et échange de données de produits
+- language: en
+  type: title-main
+  content: STEP Resource Library (SRL)
+- language: fr
+  type: title-main
+  content: Bibliothèque de ressources STEP
+type: standard
+docidentifier:
+- type: srl
+  primary: true
+  content: 2025(E)
+edition:
+  content: '12'
+date:
+- type: published
+  text: '2025'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Organization for Standardization
+      abbreviation:
+        content: ISO
+  from: '2025'

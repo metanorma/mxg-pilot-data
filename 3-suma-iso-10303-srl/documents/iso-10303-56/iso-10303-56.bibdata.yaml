@@ -1,0 +1,30 @@
+# iso-10303-56 — the part's bibliographic record (Relaton model, relaton:bibdata@1).
+---
+title:
+- language: en
+  type: title-main
+  content: 'Automation systems and integration -- Product data representation and
+    exchange -- Integrated generic resource: State'
+- language: fr
+  type: title-main
+  content: 'Systèmes d''automatisation et intégration -- Représentation et échange
+    de données de produits -- Ressources génériques intégrées: État'
+type: collection
+docidentifier:
+- type: iso
+  primary: true
+  content: 10303-56
+edition:
+  content: '3'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Standards Organization
+      abbreviation:
+        content: ISO
+  from: '2023'

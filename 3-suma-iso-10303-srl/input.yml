@@ -1,0 +1,55 @@
+# SRL — the STEP Resource Library collection (ISO 10303, 43 parts from
+# collection-resources.yml): each part is its own descriptor with its
+# Relaton record, document and EXPRESS schema manifest.
+
+schema_version: "1"
+id: srl
+
+data_sources:
+  - {id: iso-10303-41, file: documents/iso-10303-41/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-42, file: documents/iso-10303-42/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-43, file: documents/iso-10303-43/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-44, file: documents/iso-10303-44/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-45, file: documents/iso-10303-45/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-46, file: documents/iso-10303-46/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-47, file: documents/iso-10303-47/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-49, file: documents/iso-10303-49/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-50, file: documents/iso-10303-50/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-51, file: documents/iso-10303-51/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-52, file: documents/iso-10303-52/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-53, file: documents/iso-10303-53/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-54, file: documents/iso-10303-54/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-55, file: documents/iso-10303-55/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-56, file: documents/iso-10303-56/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-57, file: documents/iso-10303-57/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-58, file: documents/iso-10303-58/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-59, file: documents/iso-10303-59/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-61, file: documents/iso-10303-61/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-62, file: documents/iso-10303-62/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-101, file: documents/iso-10303-101/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-104, file: documents/iso-10303-104/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-105, file: documents/iso-10303-105/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-107, file: documents/iso-10303-107/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-108, file: documents/iso-10303-108/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-109, file: documents/iso-10303-109/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-110, file: documents/iso-10303-110/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-111, file: documents/iso-10303-111/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-112, file: documents/iso-10303-112/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-113, file: documents/iso-10303-113/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-501, file: documents/iso-10303-501/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-502, file: documents/iso-10303-502/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-503, file: documents/iso-10303-503/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-504, file: documents/iso-10303-504/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-505, file: documents/iso-10303-505/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-506, file: documents/iso-10303-506/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-507, file: documents/iso-10303-507/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-510, file: documents/iso-10303-510/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-517, file: documents/iso-10303-517/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-518, file: documents/iso-10303-518/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-520, file: documents/iso-10303-520/input.yml, kind: metanorma:collection@1}
+  - {id: iso-10303-523, file: documents/iso-10303-523/input.yml, kind: metanorma:collection@1}
+  - {id: iso-13584-20, file: documents/iso-13584-20/input.yml, kind: metanorma:collection@1}
+
+  - {id: srl-bibdata, file: srl.bibdata.yaml, kind: relaton:bibdata@1}
+  - {id: srl-views, file: srl-views.yaml, kind: file:yaml}
+  - {id: schema-document-template, file: templates/schema-document.adoc.liquid, kind: file:liquid+adoc}

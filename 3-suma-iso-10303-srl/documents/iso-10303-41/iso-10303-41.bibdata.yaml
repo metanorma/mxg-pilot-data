@@ -1,0 +1,32 @@
+# iso-10303-41 — the part's bibliographic record (Relaton model, relaton:bibdata@1).
+---
+title:
+- language: en
+  type: title-main
+  content: 'Automation systems and integration -- Product data representation and
+    exchange -- Integrated generic resource: Fundamentals of product description and
+    support'
+- language: fr
+  type: title-main
+  content: 'Systèmes d''automatisation et intégration -- Représentation et échange
+    de données de produits -- Ressources génériques intégrées: Principes de description
+    et de support de produits'
+type: collection
+docidentifier:
+- type: iso
+  primary: true
+  content: 10303-41
+edition:
+  content: '8'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Standards Organization
+      abbreviation:
+        content: ISO
+  from: '2025'

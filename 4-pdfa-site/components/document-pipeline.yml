@@ -1,0 +1,43 @@
+# PDFA document pipeline — a reusable component: one source repository's
+# document set. The expansion binds the member descriptor's document
+# sources by convention: `documents` is every source of the port's declared
+# kind (file:metanorma+adoc) in the member descriptor — the descriptor
+# decides the documents, no per-repository workflow blocks are repeated.
+#
+# Each repository's documents are parsed into ceradoc document models (with
+# their needs and provides) and compiled as one compiled HTML document set;
+# the collection pipeline renders the site and the PDF from the compiled
+# leaves.
+
+schema_version: "1"
+id: pdfa-components
+
+components:
+  - id: document
+    inputs:
+      documents:
+        kind: [file:metanorma+adoc]
+        description: the source documents of one repository
+    outputs:
+      documents: parsed-documents
+      html: document-html
+    models:
+      - {id: parsed-documents, kind: metanorma:document-set@1}
+      - {id: document-html, kind: metanorma:html-set@1}
+    processes:
+      - id: parse-documents
+        processor: ceradoc
+        method: parse-documents
+        args:
+          allow_unsafe: true
+        input:
+          sources: $in.documents
+        output: parsed-documents
+      - id: compile-documents
+        processor: metanorma
+        method: compile-documents
+        args:
+          validate: false
+        input:
+          documents: parsed-documents
+        output: document-html

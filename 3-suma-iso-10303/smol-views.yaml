@@ -4,7 +4,9 @@
 #
 # Each part is one document, so the part nodes carry the payloads: the
 # `documents` view selects the parts (and any section or annex), the
-# `site-pages` view the publication, its parts and sections.
+# `site-pages` view the publication, its parts and the clause/schema pages
+# of each part document (its top-level clauses — the EXPRESS schemas —
+# rendered as fragments of the part's model tree).
 #
 # Outputs:
 #   site_spa         — the SPA site bundle (left navigation collection >
@@ -37,12 +39,16 @@ views:
 
   - name: site-pages
     description: >-
-      Routable site entries: the publication, its parts and sections.
+      Routable site entries: the publication, its parts, and the
+      clause/schema pages of the part documents — the top-level clauses of
+      each part document (the EXPRESS schema clauses, depth 3), rendered as
+      fragments of the part's model tree.
     query:
       predicates:
         - field: kind
           operator: in
-          values: [publication, part, section, annex]
+          values: [publication, part, section, annex, clause]
+      depth: 3
 
 layouts:
   - name: complete-edition-envelopes
@@ -66,7 +72,7 @@ profiles:
     kind: pdf
     version: "1"
     options:
-      stylesheet: "gem:metanorma-iso/lib/isodoc/iso/iso.international-standard.xsl"
+      stylesheet: "gem:metanorma-iso/lib/metanorma/iso/xsl/iso.international-standard.xsl"
 
 outputs:
   - name: site_spa
@@ -91,6 +97,70 @@ outputs:
     layout: complete-edition-envelopes
     profile: print-pdf
     destination: editions
+
+# The projection-language declarations (#13/#15): the same site and complete
+# edition expressed as typed projection definitions (select → compose →
+# present → emit + fidelity). Additive: the views/layouts/outputs above still
+# drive the metanorma Pipeline; these definitions evaluate against the
+# collection graph in the build's projection stage.
+projections:
+  - name: smol-site-pages
+    description: >-
+      The SMOL site (SPA + static) from one set of entries: the publication,
+      its parts and the clause/schema pages of each part document (depth 3).
+    select:
+      predicates:
+        - field: kind
+          operator: in
+          values: [publication, part, section, annex, clause]
+      depth: 3
+    compose:
+      order: spine
+      context: true
+    present:
+      - {kind: site-spa, profile: site-web}
+      - {kind: site-static, profile: site-web}
+    emit:
+      - kind: site-spa
+        layout: one-entry-per-route
+        destination: _site
+        profile: site-web
+        path_template: "{ancestor_path}/{slug}.html"
+      - kind: site-static
+        layout: one-entry-per-file
+        destination: _site-static
+        profile: site-web
+        path_template: "{ancestor_path}/{slug}.html"
+    fidelity:
+      preserves: [ids, addresses, anchors, links, titles, variants, semantics]
+      allows: [route-splitting, context-duplication]
+      description: every emission preserves the selected entries
+
+  - name: smol-complete-edition
+    description: >-
+      The complete-edition PDF: every part document composed under the SMOL
+      record as one grouped publication route.
+    select:
+      predicates:
+        - field: kind
+          operator: in
+          values: [part, section, annex]
+    compose:
+      order: spine
+      context: true
+    present:
+      - {kind: pdf, profile: print-pdf}
+    emit:
+      - kind: pdf
+        layout: grouped
+        group_by: root
+        destination: editions
+        profile: print-pdf
+        path_template: "editions/{group_slug}/smol-complete-edition.pdf"
+    fidelity:
+      preserves: [ids, addresses, anchors, links, titles, variants, semantics]
+      allows: [context-duplication]
+      description: the composed edition preserves the part-document entries
 
 site:
   base_url: https://www.metanorma.org/iso-10303-smol

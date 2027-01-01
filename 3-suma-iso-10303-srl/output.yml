@@ -1,0 +1,34 @@
+# SRL output definition (output.yml): the deliverables.
+#
+#   srl-site        — the SPA site bundle of the STEP Resource Library
+#                     collection (43 parts), written to _site/
+#   srl-site-static — the static site, written to _site-static/
+#   srl-edition     — the single publication PDF of the complete edition
+
+schema_version: "1"
+id: srl-output
+
+outputs:
+  - id: srl-site
+    processor: files
+    method: write
+    input:
+      model: srl-site
+    args:
+      destination: _site
+
+  - id: srl-site-static
+    processor: files
+    method: write
+    input:
+      model: srl-site-static
+    args:
+      destination: _site-static
+
+  - id: srl-edition
+    processor: files
+    method: write
+    input:
+      model: srl-edition
+    args:
+      destination: .

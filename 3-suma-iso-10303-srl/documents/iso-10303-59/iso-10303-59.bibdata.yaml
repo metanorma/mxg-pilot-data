@@ -1,0 +1,31 @@
+# iso-10303-59 — the part's bibliographic record (Relaton model, relaton:bibdata@1).
+---
+title:
+- language: en
+  type: title-main
+  content: 'Automation systems and integration -- Product data representation and
+    exchange -- Integrated generic resource: Quality of product shape data'
+- language: fr
+  type: title-main
+  content: 'Systèmes d''automatisation et intégration -- Représentation et échange
+    de données de produits -- Ressources génériques intégrées: Qualité des données
+    de forme du produit'
+type: collection
+docidentifier:
+- type: iso
+  primary: true
+  content: 10303-59
+edition:
+  content: '4'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Standards Organization
+      abbreviation:
+        content: ISO
+  from: '2022'

@@ -1,0 +1,31 @@
+# iso-10303-47 — the part's bibliographic record (Relaton model, relaton:bibdata@1).
+---
+title:
+- language: en
+  type: title-main
+  content: 'Automation systems and integration -- Product data representation and
+    exchange -- Integrated generic resource: Shape variation tolerances'
+- language: fr
+  type: title-main
+  content: 'Systèmes d''automatisation et intégration -- Représentation et échange
+    de données de produits -- Ressources génériques intégrées: Tolérances de variation
+    de forme'
+type: collection
+docidentifier:
+- type: iso
+  primary: true
+  content: 10303-47
+edition:
+  content: '7'
+language:
+- en
+- fr
+copyright:
+- owner:
+    organization:
+      name:
+      - language: en
+        content: International Standards Organization
+      abbreviation:
+        content: ISO
+  from: '2025'
