@@ -80,8 +80,9 @@ profiles:
   - name: print-pdf
     kind: pdf
     version: "1"
+    source: flavor
     options:
-      stylesheet: "gem:metanorma-iho/lib/isodoc/iho/iho.specification.xsl"
+      flavor: iho
 
 outputs:
   - name: site_spa
